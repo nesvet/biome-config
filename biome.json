@@ -208,6 +208,18 @@
 	},
 	"overrides": [
 		{
+			"includes": ["**/.claude/settings.local.json"],
+			"formatter": {
+				"enabled": false
+			},
+			"linter": {
+				"enabled": false
+			},
+			"assist": {
+				"enabled": false
+			}
+		},
+		{
 			"includes": ["**/*.{jsx,tsx}"],
 			"linter": {
 				"rules": {

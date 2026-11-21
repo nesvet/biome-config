@@ -1,5 +1,5 @@
 import { type SpawnSyncReturns, spawnSync } from "node:child_process";
-import { copyFileSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -167,6 +167,20 @@ try {
 
 	if (!badOutput.includes("useConsistentHeadingLevel") || !badOutput.includes("useFencedCodeLanguage")) {
 		console.error("Expected Markdown nursery diagnostics:\n", bad.stdout, bad.stderr);
+		process.exit(1);
+	}
+
+	const consumer = join(sandbox, "consumer");
+
+	mkdirSync(join(consumer, ".claude"), { recursive: true });
+	copyFileSync(join(packageRoot, "biome.json"), join(sandbox, "shared.json"));
+	writeFileSync(join(consumer, "biome.json"), '{\n\t"extends": ["../shared.json"],\n\t"files": {\n\t\t"includes": ["**", "!**/dist"]\n\t}\n}\n');
+	writeFileSync(join(consumer, ".claude", "settings.local.json"), '{\n  "permissions": {\n    "allow": [\n      "Bash(ls)"\n    ]\n  }\n}\n');
+
+	const local = runCheck(consumer, ["."]);
+
+	if (local.status !== 0) {
+		console.error("Expected .claude/settings.local.json to be skipped even when the consumer sets its own files.includes:\n", local.stdout, local.stderr);
 		process.exit(1);
 	}
 } finally {

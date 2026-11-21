@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [3.0.2] - 2026-11-21
+
+### Changed
+
+- Skip `.claude/settings.local.json`. Claude Code writes it per machine and hides it through the global git ignore, which Biome does not read, so `biome check` failed on a file the repository never tracks. An override, unlike `files.includes`, survives a consumer that sets its own `files.includes`.
+
 ## [3.0.1] - 2026-10-31
 
 ### Changed
@@ -57,7 +63,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Initial release.
 
-[Unreleased]: https://github.com/nesvet/biome-config/compare/3.0.1...HEAD
+[Unreleased]: https://github.com/nesvet/biome-config/compare/3.0.2...HEAD
+[3.0.2]: https://github.com/nesvet/biome-config/compare/3.0.1...3.0.2
 [3.0.1]: https://github.com/nesvet/biome-config/compare/3.0.0...3.0.1
 [3.0.0]: https://github.com/nesvet/biome-config/compare/2.0.5...3.0.0
 [2.0.5]: https://github.com/nesvet/biome-config/compare/2.0.0...2.0.5
