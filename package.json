@@ -38,8 +38,8 @@
 		"access": "public"
 	},
 	"scripts": {
-		"check": "biome check biome.json presets scripts",
-		"check:fix": "biome check --write biome.json presets scripts",
+		"check": "biome check biome.json package.json presets scripts .github CHANGELOG.md CODE_OF_CONDUCT.md CONTRIBUTING.md README.md SECURITY.md",
+		"check:fix": "biome check --write biome.json package.json presets scripts .github CHANGELOG.md CODE_OF_CONDUCT.md CONTRIBUTING.md README.md SECURITY.md",
 		"check:tests": "bun scripts/verify-fixtures.ts"
 	},
 	"peerDependencies": {
