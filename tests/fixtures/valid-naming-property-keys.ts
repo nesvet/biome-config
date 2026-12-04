@@ -5,5 +5,5 @@ export type TokenResponse = {
 
 export const response: TokenResponse = {
 	access_token: "token",
-	ExpiresIn: 3600
+	ExpiresIn: 3600,
 };

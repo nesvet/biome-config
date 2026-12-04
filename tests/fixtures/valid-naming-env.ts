@@ -7,10 +7,10 @@ export type EnvSchema = {
 export const sample: EnvSchema = {
 	DATABASE_URL: "postgres://localhost/app",
 	NODE_ENV: "development",
-	_id: "row-1"
+	_id: "row-1",
 };
 
 export const query = {
 	$in: ["a"],
-	$or: [{ _id: "row-1" }]
+	$or: [{ _id: "row-1" }],
 };

@@ -3,37 +3,15 @@
 	"files": {
 		"ignoreUnknown": true
 	},
-	"formatter": {
-		"enabled": true,
-		"indentStyle": "tab",
-		"lineWidth": 320,
-		"lineEnding": "lf"
-	},
 	"javascript": {
-		"globals": ["Bun"],
-		"formatter": {
-			"quoteStyle": "double",
-			"semicolons": "always",
-			"trailingCommas": "none",
-			"arrowParentheses": "asNeeded",
-			"bracketSpacing": true
-		}
+		"globals": ["Bun"]
 	},
 	"json": {
-		"formatter": {
-			"enabled": true,
-			"trailingCommas": "none"
-		},
 		"linter": {
 			"enabled": true
 		}
 	},
 	"markdown": {
-		"formatter": {
-			"enabled": true,
-			"formatEmbeds": true,
-			"proseWrap": "preserve"
-		},
 		"linter": {
 			"enabled": true
 		},
@@ -44,10 +22,6 @@
 		"analyzeEmbeds": false
 	},
 	"yaml": {
-		"formatter": {
-			"enabled": true,
-			"quoteStyle": "double"
-		},
 		"linter": {
 			"enabled": true
 		}
@@ -59,7 +33,13 @@
 				"organizeImports": {
 					"level": "on",
 					"options": {
-						"groups": [[":BUN:", ":NODE:"], ":PACKAGE:", ":ALIAS:", ":PATH:", ":STYLE:"]
+						"groups": [
+							[":BUN:", ":NODE:"],
+							":PACKAGE:",
+							":ALIAS:",
+							":PATH:",
+							":STYLE:"
+						]
 					}
 				}
 			}

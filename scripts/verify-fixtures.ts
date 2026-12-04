@@ -1,5 +1,13 @@
 import { type SpawnSyncReturns, spawnSync } from "node:child_process";
-import { copyFileSync, cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import {
+	copyFileSync,
+	cpSync,
+	mkdirSync,
+	mkdtempSync,
+	readFileSync,
+	rmSync,
+	writeFileSync,
+} from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -13,10 +21,14 @@ type InvalidFixture = {
 	diagnostic: string;
 };
 
-function runCheck(cwd: string, paths: string[], extraArgs: string[] = []): SpawnSyncReturns<string> {
+function runCheck(
+	cwd: string,
+	paths: string[],
+	extraArgs: string[] = [],
+): SpawnSyncReturns<string> {
 	return spawnSync(biome, ["check", ...extraArgs, ...paths], {
 		cwd,
-		encoding: "utf8"
+		encoding: "utf8",
 	});
 }
 
@@ -25,20 +37,35 @@ function combinedOutput(result: SpawnSyncReturns<string>): string {
 }
 
 function assertValid(cwd: string, paths: string[], label: string): void {
-	const result = runCheck(cwd, paths, ["--diagnostic-level=info", "--error-on-warnings"]);
+	const result = runCheck(cwd, paths, [
+		"--diagnostic-level=info",
+		"--error-on-warnings",
+	]);
 
 	if (result.status !== 0) {
-		console.error(`Expected valid fixtures to pass (${label}):\n`, result.stdout, result.stderr);
+		console.error(
+			`Expected valid fixtures to pass (${label}):\n`,
+			result.stdout,
+			result.stderr,
+		);
 		process.exit(1);
 	}
 }
 
-function assertNoDefaultExportOff(cwd: string, paths: string[], label: string): void {
+function assertNoDefaultExportOff(
+	cwd: string,
+	paths: string[],
+	label: string,
+): void {
 	const result = runCheck(cwd, paths, ["--error-on-warnings"]);
 	const output = combinedOutput(result);
 
 	if (result.status !== 0 || output.includes("noDefaultExport")) {
-		console.error(`Expected config fixtures to pass without noDefaultExport (${label}):\n`, result.stdout, result.stderr);
+		console.error(
+			`Expected config fixtures to pass without noDefaultExport (${label}):\n`,
+			result.stdout,
+			result.stderr,
+		);
 		process.exit(1);
 	}
 }
@@ -48,8 +75,13 @@ type LinterRules = Record<string, string | Record<string, RuleSetting>>;
 type LinterSection = { linter?: { rules?: LinterRules } };
 
 function assertErrorOrOff(configPath: string): void {
-	const config = JSON.parse(readFileSync(configPath, "utf8")) as LinterSection & { overrides?: LinterSection[] };
-	const ruleSets = [config.linter?.rules, ...(config.overrides ?? []).map(override => override.linter?.rules)];
+	const config = JSON.parse(
+		readFileSync(configPath, "utf8"),
+	) as LinterSection & { overrides?: LinterSection[] };
+	const ruleSets = [
+		config.linter?.rules,
+		...(config.overrides ?? []).map((override) => override.linter?.rules),
+	];
 
 	for (const rules of ruleSets) {
 		for (const groupRules of Object.values(rules ?? {})) {
@@ -59,7 +91,9 @@ function assertErrorOrOff(configPath: string): void {
 				const level = typeof setting === "string" ? setting : setting.level;
 
 				if (level !== "error" && level !== "off") {
-					console.error(`Expected ${rule} in ${configPath} to be "error" or "off", got "${level}"`);
+					console.error(
+						`Expected ${rule} in ${configPath} to be "error" or "off", got "${level}"`,
+					);
 					process.exit(1);
 				}
 			}
@@ -67,12 +101,21 @@ function assertErrorOrOff(configPath: string): void {
 	}
 }
 
-function assertInvalidCases(cwd: string, cases: InvalidFixture[], level: "error" | "warn", label: string): void {
+function assertInvalidCases(
+	cwd: string,
+	cases: InvalidFixture[],
+	level: "error" | "warn",
+	label: string,
+): void {
 	for (const { path, diagnostic } of cases) {
 		const result = runCheck(cwd, [path], [`--diagnostic-level=${level}`]);
 
 		if (!combinedOutput(result).includes(diagnostic)) {
-			console.error(`Expected ${diagnostic} at ${level} or above (${label}): ${path}\n`, result.stdout, result.stderr);
+			console.error(
+				`Expected ${diagnostic} at ${level} or above (${label}): ${path}\n`,
+				result.stdout,
+				result.stderr,
+			);
 			process.exit(1);
 		}
 	}
@@ -101,110 +144,311 @@ assertValid(
 		"fixtures/valid-sort-without-compare.ts",
 		"fixtures/valid-naming-property-keys.ts",
 		"fixtures/valid-bare-import-first.ts",
-		"fixtures/valid-console-allowed.ts"
+		"fixtures/valid-console-allowed.ts",
 	],
-	"base"
+	"base",
 );
 
-assertNoDefaultExportOff(testsRoot, ["fixtures/valid.config.ts", "fixtures/valid.config.js", "fixtures/valid-css-module.d.ts"], "config and ambient default export");
+assertNoDefaultExportOff(
+	testsRoot,
+	[
+		"fixtures/valid.config.ts",
+		"fixtures/valid.config.js",
+		"fixtures/valid-css-module.d.ts",
+	],
+	"config and ambient default export",
+);
 
 assertInvalidCases(
 	testsRoot,
 	[
 		{ path: "fixtures/invalid-naming.ts", diagnostic: "useNamingConvention" },
-		{ path: "fixtures/invalid-naming-variable-snake.ts", diagnostic: "useNamingConvention" },
-		{ path: "fixtures/invalid-naming-let-pascal.ts", diagnostic: "useNamingConvention" },
-		{ path: "fixtures/invalid-default-export.ts", diagnostic: "noDefaultExport" },
+		{
+			path: "fixtures/invalid-naming-variable-snake.ts",
+			diagnostic: "useNamingConvention",
+		},
+		{
+			path: "fixtures/invalid-naming-let-pascal.ts",
+			diagnostic: "useNamingConvention",
+		},
+		{
+			path: "fixtures/invalid-default-export.ts",
+			diagnostic: "noDefaultExport",
+		},
 		{ path: "fixtures/invalid-eval.ts", diagnostic: "noGlobalEval" },
 		{ path: "fixtures/invalid-implied-eval.ts", diagnostic: "noImpliedEval" },
-		{ path: "fixtures/invalid-undeclared-variable.js", diagnostic: "noUndeclaredVariables" },
-		{ path: "fixtures/invalid-react-key.tsx", diagnostic: "useJsxKeyInIterable" },
-		{ path: "fixtures/invalid-hook-conditional.tsx", diagnostic: "useHookAtTopLevel" },
-		{ path: "fixtures/invalid-unused-import.ts", diagnostic: "noUnusedImports" },
-		{ path: "fixtures/invalid-parameter-assign.ts", diagnostic: "noParameterAssign" },
-		{ path: "fixtures/invalid-interface.ts", diagnostic: "useConsistentTypeDefinitions" },
-		{ path: "fixtures/invalid-floating-promise.ts", diagnostic: "noFloatingPromises" },
+		{
+			path: "fixtures/invalid-undeclared-variable.js",
+			diagnostic: "noUndeclaredVariables",
+		},
+		{
+			path: "fixtures/invalid-react-key.tsx",
+			diagnostic: "useJsxKeyInIterable",
+		},
+		{
+			path: "fixtures/invalid-hook-conditional.tsx",
+			diagnostic: "useHookAtTopLevel",
+		},
+		{
+			path: "fixtures/invalid-unused-import.ts",
+			diagnostic: "noUnusedImports",
+		},
+		{
+			path: "fixtures/invalid-parameter-assign.ts",
+			diagnostic: "noParameterAssign",
+		},
+		{
+			path: "fixtures/invalid-interface.ts",
+			diagnostic: "useConsistentTypeDefinitions",
+		},
+		{
+			path: "fixtures/invalid-floating-promise.ts",
+			diagnostic: "noFloatingPromises",
+		},
 		{ path: "fixtures/invalid-imports.ts", diagnostic: "organizeImports" },
 		{ path: "fixtures/invalid-loop-func.ts", diagnostic: "noLoopFunc" },
-		{ path: "fixtures/invalid-evolving-types.ts", diagnostic: "noEvolvingTypes" },
-		{ path: "fixtures/invalid-unassigned-variable.ts", diagnostic: "noUnassignedVariables" },
-		{ path: "fixtures/invalid-throw-new-error.ts", diagnostic: "useThrowNewError" },
+		{
+			path: "fixtures/invalid-evolving-types.ts",
+			diagnostic: "noEvolvingTypes",
+		},
+		{
+			path: "fixtures/invalid-unassigned-variable.ts",
+			diagnostic: "noUnassignedVariables",
+		},
+		{
+			path: "fixtures/invalid-throw-new-error.ts",
+			diagnostic: "useThrowNewError",
+		},
 		{ path: "fixtures/invalid-error-cause.ts", diagnostic: "useErrorCause" },
-		{ path: "fixtures/invalid-property-init.css", diagnostic: "noInvalidPropertyInitValue" },
+		{
+			path: "fixtures/invalid-property-init.css",
+			diagnostic: "noInvalidPropertyInitValue",
+		},
 		{ path: "fixtures/invalid-missing-throw.ts", diagnostic: "noMissingThrow" },
-		{ path: "fixtures/invalid-object-literal-comparison.ts", diagnostic: "noObjectLiteralComparison" },
-		{ path: "fixtures/invalid-uninvoked-array-callback.ts", diagnostic: "noUninvokedArrayCallback" },
-		{ path: "fixtures/invalid-replace-all-regex.ts", diagnostic: "useGlobalRegexInReplaceAll" },
-		{ path: "fixtures/invalid-match-all-regex.ts", diagnostic: "useGlobalRegexInMatchAll" },
-		{ path: "fixtures/invalid-fetch-options.ts", diagnostic: "noInvalidFetchOptions" },
-		{ path: "fixtures/invalid-remove-event-listener.ts", diagnostic: "noInvalidRemoveEventListener" },
-		{ path: "fixtures/invalid-await-in-promise-methods.ts", diagnostic: "noAwaitInPromiseMethods" },
-		{ path: "fixtures/invalid-async-promise-finally.ts", diagnostic: "noAsyncPromiseFinally" },
-		{ path: "fixtures/invalid-return-in-finally.ts", diagnostic: "noReturnInFinally" },
-		{ path: "fixtures/invalid-boolean-sort-comparator.ts", diagnostic: "noBooleanSortComparator" },
-		{ path: "fixtures/invalid-erasing-operation.ts", diagnostic: "noErasingOperation" },
-		{ path: "fixtures/invalid-number-argument-range.ts", diagnostic: "noNumberArgumentOutOfRange" },
-		{ path: "fixtures/invalid-character-comparison.ts", diagnostic: "useValidCharacterComparison" },
-		{ path: "fixtures/invalid-late-event-control.ts", diagnostic: "noLateEventControl" },
-		{ path: "fixtures/invalid-late-current-target.ts", diagnostic: "noLateCurrentTargetAccess" },
-		{ path: "fixtures/invalid-duplicate-map-keys.yaml", diagnostic: "noDuplicateMapKeys" },
-		{ path: "fixtures/invalid-constant-comparison.ts", diagnostic: "noConstantComparisons" },
-		{ path: "fixtures/invalid-redundant-type-constituent.ts", diagnostic: "noRedundantTypeConstituents" },
-		{ path: "fixtures/invalid-non-exhaustive-switch.ts", diagnostic: "useExhaustiveSwitchCases" },
-		{ path: "fixtures/invalid-array-literals.ts", diagnostic: "useArrayLiterals" },
+		{
+			path: "fixtures/invalid-object-literal-comparison.ts",
+			diagnostic: "noObjectLiteralComparison",
+		},
+		{
+			path: "fixtures/invalid-uninvoked-array-callback.ts",
+			diagnostic: "noUninvokedArrayCallback",
+		},
+		{
+			path: "fixtures/invalid-replace-all-regex.ts",
+			diagnostic: "useGlobalRegexInReplaceAll",
+		},
+		{
+			path: "fixtures/invalid-match-all-regex.ts",
+			diagnostic: "useGlobalRegexInMatchAll",
+		},
+		{
+			path: "fixtures/invalid-fetch-options.ts",
+			diagnostic: "noInvalidFetchOptions",
+		},
+		{
+			path: "fixtures/invalid-remove-event-listener.ts",
+			diagnostic: "noInvalidRemoveEventListener",
+		},
+		{
+			path: "fixtures/invalid-await-in-promise-methods.ts",
+			diagnostic: "noAwaitInPromiseMethods",
+		},
+		{
+			path: "fixtures/invalid-async-promise-finally.ts",
+			diagnostic: "noAsyncPromiseFinally",
+		},
+		{
+			path: "fixtures/invalid-return-in-finally.ts",
+			diagnostic: "noReturnInFinally",
+		},
+		{
+			path: "fixtures/invalid-boolean-sort-comparator.ts",
+			diagnostic: "noBooleanSortComparator",
+		},
+		{
+			path: "fixtures/invalid-erasing-operation.ts",
+			diagnostic: "noErasingOperation",
+		},
+		{
+			path: "fixtures/invalid-number-argument-range.ts",
+			diagnostic: "noNumberArgumentOutOfRange",
+		},
+		{
+			path: "fixtures/invalid-character-comparison.ts",
+			diagnostic: "useValidCharacterComparison",
+		},
+		{
+			path: "fixtures/invalid-late-event-control.ts",
+			diagnostic: "noLateEventControl",
+		},
+		{
+			path: "fixtures/invalid-late-current-target.ts",
+			diagnostic: "noLateCurrentTargetAccess",
+		},
+		{
+			path: "fixtures/invalid-duplicate-map-keys.yaml",
+			diagnostic: "noDuplicateMapKeys",
+		},
+		{
+			path: "fixtures/invalid-constant-comparison.ts",
+			diagnostic: "noConstantComparisons",
+		},
+		{
+			path: "fixtures/invalid-redundant-type-constituent.ts",
+			diagnostic: "noRedundantTypeConstituents",
+		},
+		{
+			path: "fixtures/invalid-non-exhaustive-switch.ts",
+			diagnostic: "useExhaustiveSwitchCases",
+		},
+		{
+			path: "fixtures/invalid-array-literals.ts",
+			diagnostic: "useArrayLiterals",
+		},
 		{ path: "fixtures/invalid-console.ts", diagnostic: "noConsole" },
-		{ path: "fixtures/invalid-heading-level.md", diagnostic: "useConsistentHeadingLevel" },
-		{ path: "fixtures/invalid-top-level-heading.md", diagnostic: "useSingleTopLevelHeading" },
-		{ path: "fixtures/invalid-fenced-language.md", diagnostic: "useFencedCodeLanguage" },
-		{ path: "fixtures/invalid-exhaustive-dependencies.tsx", diagnostic: "useExhaustiveDependencies" },
-		{ path: "fixtures/invalid-self-closing.tsx", diagnostic: "useSelfClosingElements" },
-		{ path: "fixtures/invalid-non-null-assertion.ts", diagnostic: "noNonNullAssertion" },
-		{ path: "fixtures/invalid-key-with-click-events.tsx", diagnostic: "useKeyWithClickEvents" },
+		{
+			path: "fixtures/invalid-heading-level.md",
+			diagnostic: "useConsistentHeadingLevel",
+		},
+		{
+			path: "fixtures/invalid-top-level-heading.md",
+			diagnostic: "useSingleTopLevelHeading",
+		},
+		{
+			path: "fixtures/invalid-fenced-language.md",
+			diagnostic: "useFencedCodeLanguage",
+		},
+		{
+			path: "fixtures/invalid-exhaustive-dependencies.tsx",
+			diagnostic: "useExhaustiveDependencies",
+		},
+		{
+			path: "fixtures/invalid-self-closing.tsx",
+			diagnostic: "useSelfClosingElements",
+		},
+		{
+			path: "fixtures/invalid-non-null-assertion.ts",
+			diagnostic: "noNonNullAssertion",
+		},
+		{
+			path: "fixtures/invalid-key-with-click-events.tsx",
+			diagnostic: "useKeyWithClickEvents",
+		},
 		{ path: "fixtures/invalid-valid-anchor.tsx", diagnostic: "useValidAnchor" },
-		{ path: "fixtures/invalid-parse-int-radix.ts", diagnostic: "useParseIntRadix" },
+		{
+			path: "fixtures/invalid-parse-int-radix.ts",
+			diagnostic: "useParseIntRadix",
+		},
 		{ path: "fixtures/invalid-useless-catch.ts", diagnostic: "noUselessCatch" },
-		{ path: "fixtures/invalid-useless-constructor.ts", diagnostic: "noUselessConstructor" },
-		{ path: "fixtures/invalid-useless-switch-case.ts", diagnostic: "noUselessSwitchCase" },
-		{ path: "fixtures/invalid-useless-ternary.ts", diagnostic: "noUselessTernary" },
-		{ path: "fixtures/invalid-useless-fragment.tsx", diagnostic: "noUselessFragments" },
-		{ path: "fixtures/invalid-flat-map-identity.ts", diagnostic: "noFlatMapIdentity" },
+		{
+			path: "fixtures/invalid-useless-constructor.ts",
+			diagnostic: "noUselessConstructor",
+		},
+		{
+			path: "fixtures/invalid-useless-switch-case.ts",
+			diagnostic: "noUselessSwitchCase",
+		},
+		{
+			path: "fixtures/invalid-useless-ternary.ts",
+			diagnostic: "noUselessTernary",
+		},
+		{
+			path: "fixtures/invalid-useless-fragment.tsx",
+			diagnostic: "noUselessFragments",
+		},
+		{
+			path: "fixtures/invalid-flat-map-identity.ts",
+			diagnostic: "noFlatMapIdentity",
+		},
 		{ path: "fixtures/invalid-index-of.ts", diagnostic: "useIndexOf" },
 		{ path: "fixtures/invalid-literal-keys.ts", diagnostic: "useLiteralKeys" },
 		{ path: "fixtures/invalid-template.ts", diagnostic: "useTemplate" },
-		{ path: "fixtures/invalid-useless-string-raw.ts", diagnostic: "noUselessStringRaw" },
-		{ path: "fixtures/invalid-unused-parameter.ts", diagnostic: "noUnusedFunctionParameters" },
-		{ path: "fixtures/invalid-unused-variable.ts", diagnostic: "noUnusedVariables" },
-		{ path: "fixtures/invalid-empty-block.ts", diagnostic: "noEmptyBlockStatements" },
-		{ path: "fixtures/invalid-focused-test.test.ts", diagnostic: "noFocusedTests" },
-		{ path: "fixtures/invalid-skipped-test.test.ts", diagnostic: "noSkippedTests" },
-		{ path: "fixtures/invalid-exports-in-test.test.ts", diagnostic: "noExportsInTest" },
-		{ path: "fixtures/invalid-error-message.ts", diagnostic: "useErrorMessage" },
-		{ path: "fixtures/invalid-unused-instantiation.ts", diagnostic: "noUnusedInstantiation" },
-		{ path: "fixtures/invalid-import-cycle-a.ts", diagnostic: "noImportCycles" },
-		{ path: "fixtures/invalid-useless-assignment.ts", diagnostic: "noUselessAssignment" },
-		{ path: "fixtures/invalid-promise-reject.ts", diagnostic: "usePromiseRejectErrors" },
+		{
+			path: "fixtures/invalid-useless-string-raw.ts",
+			diagnostic: "noUselessStringRaw",
+		},
+		{
+			path: "fixtures/invalid-unused-parameter.ts",
+			diagnostic: "noUnusedFunctionParameters",
+		},
+		{
+			path: "fixtures/invalid-unused-variable.ts",
+			diagnostic: "noUnusedVariables",
+		},
+		{
+			path: "fixtures/invalid-empty-block.ts",
+			diagnostic: "noEmptyBlockStatements",
+		},
+		{
+			path: "fixtures/invalid-focused-test.test.ts",
+			diagnostic: "noFocusedTests",
+		},
+		{
+			path: "fixtures/invalid-skipped-test.test.ts",
+			diagnostic: "noSkippedTests",
+		},
+		{
+			path: "fixtures/invalid-exports-in-test.test.ts",
+			diagnostic: "noExportsInTest",
+		},
+		{
+			path: "fixtures/invalid-error-message.ts",
+			diagnostic: "useErrorMessage",
+		},
+		{
+			path: "fixtures/invalid-unused-instantiation.ts",
+			diagnostic: "noUnusedInstantiation",
+		},
+		{
+			path: "fixtures/invalid-import-cycle-a.ts",
+			diagnostic: "noImportCycles",
+		},
+		{
+			path: "fixtures/invalid-useless-assignment.ts",
+			diagnostic: "noUselessAssignment",
+		},
+		{
+			path: "fixtures/invalid-promise-reject.ts",
+			diagnostic: "usePromiseRejectErrors",
+		},
 		{ path: "fixtures/invalid-self-import.ts", diagnostic: "noSelfImport" },
-		{ path: "fixtures/invalid-useless-type-assertion.ts", diagnostic: "noUselessTypeAssertion" }
+		{
+			path: "fixtures/invalid-useless-type-assertion.ts",
+			diagnostic: "noUselessTypeAssertion",
+		},
 	],
 	"error",
-	"base"
+	"base",
 );
 
 assertInvalidCases(
 	testsRoot,
 	[
 		{ path: "fixtures/invalid-math-min-max.ts", diagnostic: "useMathMinMax" },
-		{ path: "fixtures/invalid-inner-text.ts", diagnostic: "useDomNodeTextContent" }
+		{
+			path: "fixtures/invalid-inner-text.ts",
+			diagnostic: "useDomNodeTextContent",
+		},
 	],
 	"warn",
-	"recommended at warn, caught by --error-on-warnings"
+	"recommended at warn, caught by --error-on-warnings",
 );
 
 const nodePresetRoot = join(testsRoot, "preset-node");
 
 assertValid(nodePresetRoot, ["fixtures/valid-node-protocol.ts"], "preset-node");
 
-assertInvalidCases(nodePresetRoot, [{ path: "fixtures/invalid-import-protocol.ts", diagnostic: "useNodejsImportProtocol" }], "error", "preset-node");
+assertInvalidCases(
+	nodePresetRoot,
+	[
+		{
+			path: "fixtures/invalid-import-protocol.ts",
+			diagnostic: "useNodejsImportProtocol",
+		},
+	],
+	"error",
+	"preset-node",
+);
 
 const sandbox = mkdtempSync(join(tmpdir(), "biome-config-"));
 
@@ -215,26 +459,45 @@ try {
 
 	const notePath = join(sandbox, "note.md");
 
-	writeFileSync(notePath, "---\ntitle: Hello\n---\n\n# Doc\n\nOne line\nstays two.\n\n| A | B |\n| --- | --- |\n| 1 | 2 |\n\n```js\nconst value = [1, 2, 3,];\n```\n");
+	writeFileSync(
+		notePath,
+		"---\ntitle: Hello\n---\n\n# Doc\n\nOne line\nstays two.\n\n| A | B |\n| --- | --- |\n| 1 | 2 |\n\n```js\nconst value = [1, 2, 3,];\n```\n",
+	);
 
 	const noteWrite = runCheck(sandbox, ["note.md"], ["--write"]);
 
 	if (noteWrite.status !== 0) {
-		console.error("Expected note.md to format:\n", noteWrite.stdout, noteWrite.stderr);
+		console.error(
+			"Expected note.md to format:\n",
+			noteWrite.stdout,
+			noteWrite.stderr,
+		);
 		process.exit(1);
 	}
 
 	const note = readFileSync(notePath, "utf8");
 
-	if (!note.startsWith("---\ntitle: Hello\n---\n") || !note.includes("One line\nstays two.") || note.includes("[1, 2, 3,]") || !note.includes("[1, 2, 3]")) {
-		console.error("Expected note.md to keep frontmatter and the paragraph, and to drop the trailing comma:\n", note);
+	if (
+		!note.startsWith("---\ntitle: Hello\n---\n") ||
+		!note.includes("One line\nstays two.") ||
+		note.includes("[1, 2, 3,]") ||
+		!note.includes("[1, 2, 3]")
+	) {
+		console.error(
+			"Expected note.md to keep frontmatter and the paragraph, and to drop the trailing comma:\n",
+			note,
+		);
 		process.exit(1);
 	}
 
 	const noteAgain = runCheck(sandbox, ["note.md"]);
 
 	if (noteAgain.status !== 0) {
-		console.error("Expected a second check of note.md to pass:\n", noteAgain.stdout, noteAgain.stderr);
+		console.error(
+			"Expected a second check of note.md to pass:\n",
+			noteAgain.stdout,
+			noteAgain.stderr,
+		);
 		process.exit(1);
 	}
 
@@ -245,7 +508,11 @@ try {
 	const yamlWrite = runCheck(sandbox, ["sample.yaml"], ["--write"]);
 
 	if (yamlWrite.status !== 0) {
-		console.error("Expected sample.yaml to format:\n", yamlWrite.stdout, yamlWrite.stderr);
+		console.error(
+			"Expected sample.yaml to format:\n",
+			yamlWrite.stdout,
+			yamlWrite.stderr,
+		);
 		process.exit(1);
 	}
 
@@ -259,11 +526,43 @@ try {
 	const yamlAgain = runCheck(sandbox, ["sample.yaml"]);
 
 	if (yamlAgain.status !== 0) {
-		console.error("Expected a second check of sample.yaml to pass:\n", yamlAgain.stdout, yamlAgain.stderr);
+		console.error(
+			"Expected a second check of sample.yaml to pass:\n",
+			yamlAgain.stdout,
+			yamlAgain.stderr,
+		);
 		process.exit(1);
 	}
 
-	const unfixable = ["invalid-console.ts", "invalid-non-null-assertion.ts", "invalid-unused-parameter.ts", "invalid-unused-variable.ts", "invalid-exhaustive-dependencies.tsx", "invalid-skipped-test.test.ts", "invalid-focused-test.test.ts"];
+	const jsonPath = join(sandbox, "sample.json");
+
+	writeFileSync(
+		jsonPath,
+		'{\n\t"name": "sample",\n\t"keywords": [\n\t\t"one",\n\t\t"two",\n\t\t"three",\n\t\t"four",\n\t\t"five",\n\t\t"six",\n\t\t"seven",\n\t\t"eight",\n\t\t"nine",\n\t\t"ten"\n\t]\n}\n',
+	);
+
+	const jsonWrite = runCheck(sandbox, ["sample.json"], ["--write"]);
+	const json = readFileSync(jsonPath, "utf8");
+
+	if (jsonWrite.status !== 0 || /,\s*[\]}]/.test(json)) {
+		console.error(
+			"Expected sample.json to format without trailing commas:\n",
+			json,
+			jsonWrite.stdout,
+			jsonWrite.stderr,
+		);
+		process.exit(1);
+	}
+
+	const unfixable = [
+		"invalid-console.ts",
+		"invalid-non-null-assertion.ts",
+		"invalid-unused-parameter.ts",
+		"invalid-unused-variable.ts",
+		"invalid-exhaustive-dependencies.tsx",
+		"invalid-skipped-test.test.ts",
+		"invalid-focused-test.test.ts",
+	];
 
 	for (const name of unfixable) {
 		copyFileSync(join(testsRoot, "fixtures", name), join(sandbox, name));
@@ -275,7 +574,10 @@ try {
 		const written = readFileSync(join(sandbox, name), "utf8");
 
 		if (written !== readFileSync(join(testsRoot, "fixtures", name), "utf8")) {
-			console.error(`Expected --write --unsafe to leave ${name} as written:\n`, written);
+			console.error(
+				`Expected --write --unsafe to leave ${name} as written:\n`,
+				written,
+			);
 			process.exit(1);
 		}
 	}
@@ -284,41 +586,62 @@ try {
 
 	mkdirSync(join(consumer, ".claude"), { recursive: true });
 	copyFileSync(join(packageRoot, "biome.json"), join(sandbox, "shared.json"));
-	writeFileSync(join(consumer, "biome.json"), '{\n\t"extends": ["../shared.json"],\n\t"files": {\n\t\t"includes": ["**", "!**/dist"]\n\t}\n}\n');
-	writeFileSync(join(consumer, ".claude", "settings.local.json"), '{\n  "permissions": {\n    "allow": [\n      "Bash(ls)"\n    ]\n  }\n}\n');
+	writeFileSync(
+		join(consumer, "biome.json"),
+		'{\n\t"extends": ["../shared.json"],\n\t"files": {\n\t\t"includes": ["**", "!**/dist"]\n\t}\n}\n',
+	);
+	writeFileSync(
+		join(consumer, ".claude", "settings.local.json"),
+		'{\n  "permissions": {\n    "allow": [\n      "Bash(ls)"\n    ]\n  }\n}\n',
+	);
 
 	const local = runCheck(consumer, ["."]);
 
 	if (local.status !== 0) {
-		console.error("Expected .claude/settings.local.json to be skipped even when the consumer sets its own files.includes:\n", local.stdout, local.stderr);
+		console.error(
+			"Expected .claude/settings.local.json to be skipped even when the consumer sets its own files.includes:\n",
+			local.stdout,
+			local.stderr,
+		);
 		process.exit(1);
 	}
 
 	const installed = join(sandbox, "node_modules", "@nesvet", "biome-config");
-	const { files } = JSON.parse(readFileSync(join(packageRoot, "package.json"), "utf8")) as { files: string[] };
+	const { files } = JSON.parse(
+		readFileSync(join(packageRoot, "package.json"), "utf8"),
+	) as { files: string[] };
 
 	for (const entry of ["package.json", ...files]) {
-		cpSync(join(packageRoot, entry), join(installed, entry), { recursive: true });
+		cpSync(join(packageRoot, entry), join(installed, entry), {
+			recursive: true,
+		});
 	}
 
-	const source = 'import { readFile } from "fs/promises";\n\nexport function load(path: string) {\n\tconst file_path = path;\n\treturn readFile(file_path, "utf8");\n}\n';
+	const source =
+		'import { readFile } from "fs/promises";\n\nexport function load(path: string) {\n\tconst file_path = path;\n\treturn readFile(file_path, "utf8");\n}\n';
 
 	const byNameConsumers = [
 		{ specifier: "@nesvet/biome-config", diagnostics: ["useNamingConvention"] },
-		{ specifier: "@nesvet/biome-config/node", diagnostics: ["useNamingConvention", "useNodejsImportProtocol"] }
+		{
+			specifier: "@nesvet/biome-config/node",
+			diagnostics: ["useNamingConvention", "useNodejsImportProtocol"],
+		},
 	];
 
 	for (const { specifier, diagnostics } of byNameConsumers) {
 		const byName = join(sandbox, specifier.replaceAll("/", "-"));
 
 		mkdirSync(byName);
-		writeFileSync(join(byName, "biome.json"), `{\n\t"extends": ["${specifier}"]\n}\n`);
+		writeFileSync(
+			join(byName, "biome.json"),
+			`{\n\t"extends": ["${specifier}"]\n}\n`,
+		);
 		writeFileSync(join(byName, "load.ts"), source);
 		assertInvalidCases(
 			byName,
-			diagnostics.map(diagnostic => ({ path: "load.ts", diagnostic })),
+			diagnostics.map((diagnostic) => ({ path: "load.ts", diagnostic })),
 			"error",
-			`extends ${specifier}`
+			`extends ${specifier}`,
 		);
 	}
 } finally {
