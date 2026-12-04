@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [4.1.0] - 2026-12-04
+
+`4.0.0` is deprecated: its README promised that fixes which change behaviour were off, and several were still on. Some entries below are breaking for a project already on `4.0.0`; they ship in a minor release because `4.0.0` was out for a few hours and is superseded by this one.
+
 ### Changed
 
 - Return `useLiteralKeys` and `useIndexOf` to Biome's recommended `info` level, and turn `useSelfClosingElements` off, which is Biome's default for it. They enforce taste, not correctness, and at `error` they failed runs on code that works. `info` diagnostics never fail a run.
@@ -98,7 +102,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Initial release.
 
-[Unreleased]: https://github.com/nesvet/biome-config/compare/4.0.0...HEAD
+[Unreleased]: https://github.com/nesvet/biome-config/compare/4.1.0...HEAD
+[4.1.0]: https://github.com/nesvet/biome-config/compare/4.0.0...4.1.0
 [4.0.0]: https://github.com/nesvet/biome-config/compare/3.0.2...4.0.0
 [3.0.2]: https://github.com/nesvet/biome-config/compare/3.0.1...3.0.2
 [3.0.1]: https://github.com/nesvet/biome-config/compare/3.0.0...3.0.1

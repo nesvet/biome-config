@@ -1,6 +1,6 @@
 {
 	"name": "@nesvet/biome-config",
-	"version": "4.0.0",
+	"version": "4.1.0",
 	"description": "Shareable Biome config: formatter, linter, import organization, type-aware rules",
 	"keywords": [
 		"biome",
