@@ -26,6 +26,16 @@
 			"enabled": true
 		}
 	},
+	"plugins": [
+		{
+			"path": "./plugins/no-log-only-catch.grit",
+			"resolutionKind": "config"
+		},
+		{
+			"path": "./plugins/no-private-modifier.grit",
+			"resolutionKind": "config"
+		}
+	],
 	"assist": {
 		"enabled": true,
 		"actions": {

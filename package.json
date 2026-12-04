@@ -30,6 +30,7 @@
 	},
 	"files": [
 		"biome.json",
+		"plugins",
 		"presets",
 		"README.md",
 		"LICENSE"
@@ -38,8 +39,8 @@
 		"access": "public"
 	},
 	"scripts": {
-		"check": "biome check biome.json package.json presets scripts .github CHANGELOG.md CODE_OF_CONDUCT.md CONTRIBUTING.md README.md SECURITY.md",
-		"check:fix": "biome check --write biome.json package.json presets scripts .github CHANGELOG.md CODE_OF_CONDUCT.md CONTRIBUTING.md README.md SECURITY.md",
+		"check": "biome check biome.json package.json plugins presets scripts .github CHANGELOG.md CODE_OF_CONDUCT.md CONTRIBUTING.md README.md SECURITY.md",
+		"check:fix": "biome check --write biome.json package.json plugins presets scripts .github CHANGELOG.md CODE_OF_CONDUCT.md CONTRIBUTING.md README.md SECURITY.md",
 		"check:tests": "bun scripts/verify-fixtures.ts"
 	},
 	"peerDependencies": {

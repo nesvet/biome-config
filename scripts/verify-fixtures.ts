@@ -121,6 +121,31 @@ function assertInvalidCases(
 	}
 }
 
+const pluginMessages = {
+	logOnlyCatch: "This rejection handler only logs",
+	privateModifier: "TypeScript `private` is erased",
+};
+
+function assertPluginFindings(
+	cwd: string,
+	path: string,
+	message: string,
+	expected: number,
+	label: string,
+): void {
+	const result = runCheck(cwd, [path], ["--max-diagnostics=none"]);
+	const found = combinedOutput(result).split(message).length - 1;
+
+	if (found !== expected) {
+		console.error(
+			`Expected ${expected} findings of "${message}" in ${path}, got ${found} (${label}):\n`,
+			result.stdout,
+			result.stderr,
+		);
+		process.exit(1);
+	}
+}
+
 assertErrorOrOff(join(packageRoot, "biome.json"));
 assertErrorOrOff(join(packageRoot, "presets", "node.json"));
 
@@ -148,6 +173,8 @@ assertValid(
 		"fixtures/valid-fit-function.ts",
 		"fixtures/valid-test.test.ts",
 		"fixtures/valid-catch-error-name.ts",
+		"fixtures/valid-log-only-catch.ts",
+		"fixtures/valid-private-modifier.ts",
 	],
 	"base",
 );
@@ -457,6 +484,21 @@ assertInvalidCases(
 	"recommended at warn, caught by --error-on-warnings",
 );
 
+assertPluginFindings(
+	testsRoot,
+	"fixtures/invalid-log-only-catch.ts",
+	pluginMessages.logOnlyCatch,
+	5,
+	"base",
+);
+assertPluginFindings(
+	testsRoot,
+	"fixtures/invalid-private-modifier.ts",
+	pluginMessages.privateModifier,
+	7,
+	"base",
+);
+
 const nodePresetRoot = join(testsRoot, "preset-node");
 
 assertValid(nodePresetRoot, ["fixtures/valid-node-protocol.ts"], "preset-node");
@@ -477,6 +519,9 @@ const sandbox = mkdtempSync(join(tmpdir(), "biome-config-"));
 
 try {
 	copyFileSync(join(packageRoot, "biome.json"), join(sandbox, "biome.json"));
+	cpSync(join(packageRoot, "plugins"), join(sandbox, "plugins"), {
+		recursive: true,
+	});
 	writeFileSync(join(sandbox, "ok.ts"), "export const value = 1;\n");
 	assertValid(sandbox, ["ok.ts"], "folder without git");
 
@@ -585,6 +630,8 @@ try {
 		"invalid-exhaustive-dependencies.tsx",
 		"invalid-skipped-test.test.ts",
 		"invalid-focused-test.test.ts",
+		"invalid-log-only-catch.ts",
+		"invalid-private-modifier.ts",
 	];
 
 	for (const name of unfixable) {
@@ -632,9 +679,9 @@ try {
 	const withTestRunner = join(sandbox, "with-test-runner");
 
 	mkdirSync(withTestRunner);
-	copyFileSync(
-		join(packageRoot, "biome.json"),
+	writeFileSync(
 		join(withTestRunner, "biome.json"),
+		'{\n\t"extends": ["../shared.json"]\n}\n',
 	);
 	writeFileSync(
 		join(withTestRunner, "package.json"),
@@ -687,6 +734,20 @@ try {
 			"error",
 			`extends ${specifier}`,
 		);
+
+		for (const [fixture, message, expected] of [
+			["invalid-log-only-catch.ts", pluginMessages.logOnlyCatch, 5],
+			["invalid-private-modifier.ts", pluginMessages.privateModifier, 7],
+		] as const) {
+			copyFileSync(join(testsRoot, "fixtures", fixture), join(byName, fixture));
+			assertPluginFindings(
+				byName,
+				fixture,
+				message,
+				expected,
+				`plugins shipped with ${specifier}`,
+			);
+		}
 	}
 } finally {
 	rmSync(sandbox, { recursive: true, force: true });

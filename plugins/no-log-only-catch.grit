@@ -1,0 +1,12 @@
+language js
+
+`$promise.catch($handler)` where {
+	or {
+		$handler <: `console.$method`,
+		$handler <: JsArrowFunctionExpression(body=JsCallExpression(callee=`console.$method`)),
+		$handler <: JsArrowFunctionExpression(body=JsFunctionBody(statements=[
+			JsExpressionStatement(expression=JsCallExpression(callee=`console.$method`)),
+		]))
+	},
+	register_diagnostic(span=$handler, message="This rejection handler only logs, so the promise resolves to `undefined` and the caller carries on as if the work succeeded. Drop the `.catch()` to let the rejection propagate, or handle it: return a fallback, retry, or rethrow with `{ cause: error }`.", severity="error")
+}

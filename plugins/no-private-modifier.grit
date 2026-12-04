@@ -1,0 +1,13 @@
+language js(typescript)
+
+TsAccessibilityModifier() as $modifier where {
+	$modifier <: `private`,
+	or {
+		$modifier <: within TsPropertyParameter(),
+		not $modifier <: within or {
+			JsConstructorClassMember(),
+			TsConstructorSignatureClassMember()
+		}
+	},
+	register_diagnostic(span=$modifier, message="TypeScript `private` is erased at compile time, so the member stays reachable at runtime. Use a `#name` private member; for a constructor parameter property, declare a `#name` field and assign it in the constructor.", severity="error")
+}
