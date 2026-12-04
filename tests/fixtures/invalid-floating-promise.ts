@@ -5,3 +5,7 @@ export async function loadText(): Promise<string> {
 export function run(): void {
 	loadText();
 }
+
+export async function runInOrder(): Promise<void> {
+	loadText();
+}

@@ -63,31 +63,111 @@
 		},
 		"rules": {
 			"preset": "recommended",
+			"a11y": {
+				"noAccessKey": {
+					"level": "error",
+					"fix": "none"
+				},
+				"noAriaHiddenOnFocusable": {
+					"level": "error",
+					"fix": "none"
+				},
+				"noAutofocus": {
+					"level": "error",
+					"fix": "none"
+				},
+				"noDistractingElements": {
+					"level": "error",
+					"fix": "none"
+				},
+				"noInteractiveElementToNoninteractiveRole": {
+					"level": "error",
+					"fix": "none"
+				},
+				"noNoninteractiveElementToInteractiveRole": {
+					"level": "error",
+					"fix": "none"
+				},
+				"noNoninteractiveTabindex": {
+					"level": "error",
+					"fix": "none"
+				},
+				"noPositiveTabindex": {
+					"level": "error",
+					"fix": "none"
+				},
+				"useAnchorContent": {
+					"level": "error",
+					"fix": "none"
+				},
+				"useValidAriaProps": {
+					"level": "error",
+					"fix": "none"
+				},
+				"useValidAriaRole": {
+					"level": "error",
+					"fix": "none"
+				}
+			},
 			"complexity": {
 				"noFlatMapIdentity": "error",
+				"noImportantStyles": {
+					"level": "error",
+					"fix": "none"
+				},
+				"noThisInStatic": {
+					"level": "error",
+					"fix": "none"
+				},
 				"noUselessCatch": "error",
 				"noUselessConstructor": "error",
 				"noUselessFragments": "error",
 				"noUselessStringRaw": "error",
 				"noUselessSwitchCase": "error",
-				"noUselessTernary": "error"
+				"noUselessTernary": {
+					"level": "error",
+					"fix": "none"
+				},
+				"useMathMinMax": {
+					"level": "error",
+					"fix": "none"
+				},
+				"useOptionalChain": {
+					"level": "error",
+					"fix": "none"
+				}
 			},
 			"nursery": {
 				"noAsyncPromiseFinally": "error",
-				"noAwaitInPromiseMethods": "error",
-				"noBooleanSortComparator": "error",
+				"noAwaitInPromiseMethods": {
+					"level": "error",
+					"fix": "none"
+				},
+				"noBooleanSortComparator": {
+					"level": "error",
+					"fix": "none"
+				},
 				"noConstantComparisons": "error",
 				"noDuplicateMapKeys": "error",
 				"noErasingOperation": "error",
-				"noFloatingPromises": "error",
+				"noFloatingPromises": {
+					"level": "error",
+					"fix": "none"
+				},
 				"noImpliedEval": "error",
 				"noInvalidFetchOptions": "error",
 				"noInvalidPropertyInitValue": "error",
 				"noInvalidRemoveEventListener": "error",
 				"noLateCurrentTargetAccess": "error",
 				"noLateEventControl": "error",
-				"noMissingThrow": "error",
-				"noMisusedPromises": "error",
+				"noMissingThrow": {
+					"level": "error",
+					"fix": "none"
+				},
+				"noMisusedPromises": {
+					"level": "error",
+					"fix": "none"
+				},
 				"noNumberArgumentOutOfRange": "error",
 				"noObjectLiteralComparison": "error",
 				"noRedundantTypeConstituents": "error",
@@ -99,7 +179,10 @@
 				"useAwaitThenable": "error",
 				"useCatchErrorName": "error",
 				"useConsistentHeadingLevel": "error",
-				"useExhaustiveSwitchCases": "error",
+				"useExhaustiveSwitchCases": {
+					"level": "error",
+					"fix": "none"
+				},
 				"useFencedCodeLanguage": "error",
 				"useGlobalRegexInMatchAll": "error",
 				"useGlobalRegexInReplaceAll": "error",
@@ -108,10 +191,37 @@
 				"useValidCharacterComparison": "error"
 			},
 			"correctness": {
+				"noConstantMathMinMaxClamp": {
+					"level": "error",
+					"fix": "none"
+				},
+				"noConstAssign": {
+					"level": "error",
+					"fix": "none"
+				},
+				"noInvalidBuiltinInstantiation": {
+					"level": "error",
+					"fix": "none"
+				},
+				"noStringCaseMismatch": {
+					"level": "error",
+					"fix": "none"
+				},
+				"noSwitchDeclarations": {
+					"level": "error",
+					"fix": "none"
+				},
 				"noUndeclaredVariables": "error",
-				"noUnusedImports": "error",
+				"noUnusedImports": {
+					"level": "error",
+					"fix": "none"
+				},
 				"noUnusedInstantiation": "error",
 				"noUnusedFunctionParameters": {
+					"level": "error",
+					"fix": "none"
+				},
+				"noUnusedPrivateClassMembers": {
 					"level": "error",
 					"fix": "none"
 				},
@@ -119,7 +229,40 @@
 					"level": "error",
 					"fix": "none"
 				},
-				"useParseIntRadix": "error"
+				"noVoidElementsWithChildren": {
+					"level": "error",
+					"fix": "none"
+				},
+				"useExhaustiveDependencies": {
+					"level": "error",
+					"fix": "none"
+				},
+				"useGraphqlNamedOperations": {
+					"level": "error",
+					"fix": "none"
+				},
+				"useIsNan": {
+					"level": "error",
+					"fix": "none"
+				},
+				"useParseIntRadix": {
+					"level": "error",
+					"fix": "none"
+				},
+				"useReactAsyncServerFunction": {
+					"level": "error",
+					"fix": "none"
+				},
+				"useValidTypeof": {
+					"level": "error",
+					"fix": "none"
+				}
+			},
+			"performance": {
+				"useDomNodeTextContent": {
+					"level": "error",
+					"fix": "none"
+				}
 			},
 			"style": {
 				"noCommonJs": "error",
@@ -190,11 +333,34 @@
 				},
 				"useErrorCause": "error",
 				"useNodejsImportProtocol": "off",
-				"useThrowNewError": "error",
+				"useThrowNewError": {
+					"level": "error",
+					"fix": "none"
+				},
 				"useThrowOnlyError": "error",
 				"noDefaultExport": "error"
 			},
 			"suspicious": {
+				"noApproximativeNumericConstant": {
+					"level": "error",
+					"fix": "none"
+				},
+				"noCommentText": {
+					"level": "error",
+					"fix": "none"
+				},
+				"noDoubleEquals": {
+					"level": "error",
+					"fix": "none"
+				},
+				"noGlobalIsFinite": {
+					"level": "error",
+					"fix": "none"
+				},
+				"noGlobalIsNan": {
+					"level": "error",
+					"fix": "none"
+				},
 				"noLoopFunc": "error",
 				"noConsole": {
 					"level": "error",
@@ -206,13 +372,32 @@
 				"noEmptyBlockStatements": "error",
 				"noEvolvingTypes": "error",
 				"noImportCycles": "error",
+				"noMisrefactoredShorthandAssign": {
+					"level": "error",
+					"fix": "none"
+				},
+				"noSparseArray": {
+					"level": "error",
+					"fix": "none"
+				},
 				"noUnnecessaryConditions": "off",
 				"noUnassignedVariables": "error",
+				"noUnsafeNegation": {
+					"level": "error",
+					"fix": "none"
+				},
 				"noUnusedExpressions": "error",
-				"noVar": "error",
+				"noVar": {
+					"level": "error",
+					"fix": "none"
+				},
 				"noTemplateCurlyInString": "error",
 				"useArraySortCompare": "off",
-				"useErrorMessage": "error"
+				"useErrorMessage": "error",
+				"useIsArray": {
+					"level": "error",
+					"fix": "none"
+				}
 			}
 		}
 	},
@@ -234,14 +419,6 @@
 			"linter": {
 				"domains": {
 					"react": "recommended"
-				},
-				"rules": {
-					"correctness": {
-						"useExhaustiveDependencies": {
-							"level": "error",
-							"fix": "none"
-						}
-					}
 				}
 			}
 		},
