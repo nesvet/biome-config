@@ -116,13 +116,22 @@
 			"correctness": {
 				"noUndeclaredVariables": "error",
 				"noUnusedImports": "error",
-				"noUnusedFunctionParameters": "error",
-				"noUnusedVariables": "error",
+				"noUnusedFunctionParameters": {
+					"level": "error",
+					"fix": "none"
+				},
+				"noUnusedVariables": {
+					"level": "error",
+					"fix": "none"
+				},
 				"useParseIntRadix": "error"
 			},
 			"style": {
 				"noCommonJs": "error",
-				"noNonNullAssertion": "error",
+				"noNonNullAssertion": {
+					"level": "error",
+					"fix": "none"
+				},
 				"noParameterAssign": "error",
 				"useArrayLiterals": "error",
 				"useConsistentTypeDefinitions": {
@@ -200,6 +209,7 @@
 				"noLoopFunc": "error",
 				"noConsole": {
 					"level": "error",
+					"fix": "none",
 					"options": {
 						"allow": ["info", "warn", "error", "group", "groupEnd"]
 					}
@@ -235,7 +245,10 @@
 				},
 				"rules": {
 					"correctness": {
-						"useExhaustiveDependencies": "error"
+						"useExhaustiveDependencies": {
+							"level": "error",
+							"fix": "none"
+						}
 					},
 					"style": {
 						"useSelfClosingElements": "error"

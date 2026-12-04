@@ -171,7 +171,9 @@ assertInvalidCases(
 		{ path: "fixtures/invalid-index-of.ts", diagnostic: "useIndexOf" },
 		{ path: "fixtures/invalid-literal-keys.ts", diagnostic: "useLiteralKeys" },
 		{ path: "fixtures/invalid-template.ts", diagnostic: "useTemplate" },
-		{ path: "fixtures/invalid-useless-string-raw.ts", diagnostic: "noUselessStringRaw" }
+		{ path: "fixtures/invalid-useless-string-raw.ts", diagnostic: "noUselessStringRaw" },
+		{ path: "fixtures/invalid-unused-parameter.ts", diagnostic: "noUnusedFunctionParameters" },
+		{ path: "fixtures/invalid-unused-variable.ts", diagnostic: "noUnusedVariables" }
 	],
 	"error",
 	"base"
@@ -248,6 +250,23 @@ try {
 	if (yamlAgain.status !== 0) {
 		console.error("Expected a second check of sample.yaml to pass:\n", yamlAgain.stdout, yamlAgain.stderr);
 		process.exit(1);
+	}
+
+	const unfixable = ["invalid-console.ts", "invalid-non-null-assertion.ts", "invalid-unused-parameter.ts", "invalid-unused-variable.ts", "invalid-exhaustive-dependencies.tsx"];
+
+	for (const name of unfixable) {
+		copyFileSync(join(testsRoot, "fixtures", name), join(sandbox, name));
+	}
+
+	runCheck(sandbox, unfixable, ["--write", "--unsafe"]);
+
+	for (const name of unfixable) {
+		const written = readFileSync(join(sandbox, name), "utf8");
+
+		if (written !== readFileSync(join(testsRoot, "fixtures", name), "utf8")) {
+			console.error(`Expected --write --unsafe to leave ${name} as written:\n`, written);
+			process.exit(1);
+		}
 	}
 
 	const consumer = join(sandbox, "consumer");
