@@ -8,7 +8,7 @@
         "@biomejs/biome": "^2.6.10",
       },
       "peerDependencies": {
-        "@biomejs/biome": "^2.6.4",
+        "@biomejs/biome": "^2.6.2",
       },
     },
   },
