@@ -76,7 +76,13 @@ assertValid(
 		"fixtures/valid-naming-env.ts",
 		"fixtures/valid-naming-const-component.tsx",
 		"fixtures/valid-bun-global.js",
-		"fixtures/valid-exclude-switch.ts"
+		"fixtures/valid-exclude-switch.ts",
+		"fixtures/valid-braceless-if.ts",
+		"fixtures/valid-async-without-await.ts",
+		"fixtures/valid-for-each.ts",
+		"fixtures/valid-sort-without-compare.ts",
+		"fixtures/valid-naming-property-keys.ts",
+		"fixtures/valid-bare-import-first.ts"
 	],
 	"base"
 );
@@ -89,8 +95,7 @@ assertInvalidCases(
 	testsRoot,
 	[
 		{ path: "fixtures/invalid-naming.ts", diagnostic: "useNamingConvention" },
-		{ path: "fixtures/invalid-naming-object-snake.ts", diagnostic: "useNamingConvention" },
-		{ path: "fixtures/invalid-naming-object-pascal.ts", diagnostic: "useNamingConvention" },
+		{ path: "fixtures/invalid-naming-variable-snake.ts", diagnostic: "useNamingConvention" },
 		{ path: "fixtures/invalid-naming-let-pascal.ts", diagnostic: "useNamingConvention" },
 		{ path: "fixtures/invalid-default-export.ts", diagnostic: "noDefaultExport" },
 		{ path: "fixtures/invalid-eval.ts", diagnostic: "noGlobalEval" },
@@ -229,11 +234,11 @@ try {
 		cpSync(join(packageRoot, entry), join(installed, entry), { recursive: true });
 	}
 
-	const source = 'import { readFile } from "fs/promises";\n\nexport function load(path: string) {\n\tif (path) return readFile(path, "utf8");\n\treturn null;\n}\n';
+	const source = 'import { readFile } from "fs/promises";\n\nexport function load(path: string) {\n\tconst file_path = path;\n\treturn readFile(file_path, "utf8");\n}\n';
 
 	const byNameConsumers = [
-		{ specifier: "@nesvet/biome-config", diagnostics: ["useBlockStatements"] },
-		{ specifier: "@nesvet/biome-config/node", diagnostics: ["useBlockStatements", "useNodejsImportProtocol"] }
+		{ specifier: "@nesvet/biome-config", diagnostics: ["useNamingConvention"] },
+		{ specifier: "@nesvet/biome-config/node", diagnostics: ["useNamingConvention", "useNodejsImportProtocol"] }
 	];
 
 	for (const { specifier, diagnostics } of byNameConsumers) {

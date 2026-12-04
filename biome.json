@@ -59,7 +59,6 @@
 				"organizeImports": {
 					"level": "on",
 					"options": {
-						"sortBareImports": true,
 						"groups": [[":BUN:", ":NODE:"], ":PACKAGE:", ":ALIAS:", ":PATH:", ":STYLE:"]
 					}
 				}
@@ -73,9 +72,6 @@
 		},
 		"rules": {
 			"preset": "recommended",
-			"complexity": {
-				"noForEach": "warn"
-			},
 			"nursery": {
 				"noAsyncPromiseFinally": "error",
 				"noAwaitInPromiseMethods": "error",
@@ -116,7 +112,6 @@
 				"noCommonJs": "error",
 				"noParameterAssign": "error",
 				"useArrayLiterals": "warn",
-				"useBlockStatements": "error",
 				"useConsistentTypeDefinitions": {
 					"level": "error",
 					"options": {
@@ -147,13 +142,11 @@
 							},
 							{
 								"selector": { "kind": "objectLiteralProperty" },
-								"match": "(?:[_$]*)?(.*)",
-								"formats": ["camelCase", "CONSTANT_CASE"]
+								"match": ".*"
 							},
 							{
 								"selector": { "kind": "typeProperty" },
-								"match": "(?:[_$]*)?(.*)",
-								"formats": ["camelCase", "CONSTANT_CASE"]
+								"match": ".*"
 							},
 							{
 								"selector": { "kind": "function" },
@@ -203,7 +196,7 @@
 				"noUnusedExpressions": "error",
 				"noVar": "error",
 				"noTemplateCurlyInString": "error",
-				"useAwait": "error"
+				"useArraySortCompare": "off"
 			}
 		}
 	},
