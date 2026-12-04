@@ -72,6 +72,17 @@
 		},
 		"rules": {
 			"preset": "recommended",
+			"complexity": {
+				"noFlatMapIdentity": "error",
+				"noUselessCatch": "error",
+				"noUselessConstructor": "error",
+				"noUselessFragments": "error",
+				"noUselessStringRaw": "error",
+				"noUselessSwitchCase": "error",
+				"noUselessTernary": "error",
+				"useIndexOf": "error",
+				"useLiteralKeys": "error"
+			},
 			"nursery": {
 				"noAsyncPromiseFinally": "error",
 				"noAwaitInPromiseMethods": "error",
@@ -94,24 +105,26 @@
 				"noReturnInFinally": "error",
 				"noUninvokedArrayCallback": "error",
 				"useAwaitThenable": "error",
-				"useConsistentHeadingLevel": "warn",
+				"useConsistentHeadingLevel": "error",
 				"useExhaustiveSwitchCases": "error",
-				"useFencedCodeLanguage": "warn",
+				"useFencedCodeLanguage": "error",
 				"useGlobalRegexInMatchAll": "error",
 				"useGlobalRegexInReplaceAll": "error",
-				"useSingleTopLevelHeading": "warn",
+				"useSingleTopLevelHeading": "error",
 				"useValidCharacterComparison": "error"
 			},
 			"correctness": {
 				"noUndeclaredVariables": "error",
 				"noUnusedImports": "error",
 				"noUnusedFunctionParameters": "error",
-				"noUnusedVariables": "error"
+				"noUnusedVariables": "error",
+				"useParseIntRadix": "error"
 			},
 			"style": {
 				"noCommonJs": "error",
+				"noNonNullAssertion": "error",
 				"noParameterAssign": "error",
-				"useArrayLiterals": "warn",
+				"useArrayLiterals": "error",
 				"useConsistentTypeDefinitions": {
 					"level": "error",
 					"options": {
@@ -176,21 +189,22 @@
 						]
 					}
 				},
-				"useErrorCause": "warn",
+				"useErrorCause": "error",
 				"useNodejsImportProtocol": "off",
 				"useThrowNewError": "error",
+				"useTemplate": "error",
 				"useThrowOnlyError": "error",
-				"noDefaultExport": "warn"
+				"noDefaultExport": "error"
 			},
 			"suspicious": {
-				"noLoopFunc": "warn",
+				"noLoopFunc": "error",
 				"noConsole": {
-					"level": "warn",
+					"level": "error",
 					"options": {
 						"allow": ["info", "warn", "error", "group", "groupEnd"]
 					}
 				},
-				"noEvolvingTypes": "warn",
+				"noEvolvingTypes": "error",
 				"noUnnecessaryConditions": "off",
 				"noUnassignedVariables": "error",
 				"noUnusedExpressions": "error",
@@ -221,14 +235,10 @@
 				},
 				"rules": {
 					"correctness": {
-						"useExhaustiveDependencies": "warn"
-					},
-					"a11y": {
-						"useKeyWithClickEvents": "warn",
-						"useValidAnchor": "warn"
+						"useExhaustiveDependencies": "error"
 					},
 					"style": {
-						"useSelfClosingElements": "warn"
+						"useSelfClosingElements": "error"
 					}
 				}
 			}

@@ -25,19 +25,10 @@ function combinedOutput(result: SpawnSyncReturns<string>): string {
 }
 
 function assertValid(cwd: string, paths: string[], label: string): void {
-	const result = runCheck(cwd, paths, ["--diagnostic-level=info"]);
+	const result = runCheck(cwd, paths, ["--diagnostic-level=info", "--error-on-warnings"]);
 
 	if (result.status !== 0) {
 		console.error(`Expected valid fixtures to pass (${label}):\n`, result.stdout, result.stderr);
-		process.exit(1);
-	}
-}
-
-function assertPassesErrorOnWarnings(cwd: string, paths: string[], label: string): void {
-	const result = runCheck(cwd, paths, ["--error-on-warnings"]);
-
-	if (result.status !== 0) {
-		console.error(`Expected fixtures to pass with --error-on-warnings (${label}):\n`, result.stdout, result.stderr);
 		process.exit(1);
 	}
 }
@@ -52,16 +43,43 @@ function assertNoDefaultExportOff(cwd: string, paths: string[], label: string): 
 	}
 }
 
-function assertInvalidCases(cwd: string, cases: InvalidFixture[], label: string): void {
+type RuleSetting = string | { level: string };
+type LinterRules = Record<string, string | Record<string, RuleSetting>>;
+type LinterSection = { linter?: { rules?: LinterRules } };
+
+function assertErrorOrOff(configPath: string): void {
+	const config = JSON.parse(readFileSync(configPath, "utf8")) as LinterSection & { overrides?: LinterSection[] };
+	const ruleSets = [config.linter?.rules, ...(config.overrides ?? []).map(override => override.linter?.rules)];
+
+	for (const rules of ruleSets) {
+		for (const groupRules of Object.values(rules ?? {})) {
+			if (typeof groupRules === "string") continue;
+
+			for (const [rule, setting] of Object.entries(groupRules)) {
+				const level = typeof setting === "string" ? setting : setting.level;
+
+				if (level !== "error" && level !== "off") {
+					console.error(`Expected ${rule} in ${configPath} to be "error" or "off", got "${level}"`);
+					process.exit(1);
+				}
+			}
+		}
+	}
+}
+
+function assertInvalidCases(cwd: string, cases: InvalidFixture[], level: "error" | "warn", label: string): void {
 	for (const { path, diagnostic } of cases) {
-		const result = runCheck(cwd, [path]);
+		const result = runCheck(cwd, [path], [`--diagnostic-level=${level}`]);
 
 		if (!combinedOutput(result).includes(diagnostic)) {
-			console.error(`Expected ${diagnostic} diagnostic (${label}): ${path}\n`, result.stdout, result.stderr);
+			console.error(`Expected ${diagnostic} at ${level} or above (${label}): ${path}\n`, result.stdout, result.stderr);
 			process.exit(1);
 		}
 	}
 }
+
+assertErrorOrOff(join(packageRoot, "biome.json"));
+assertErrorOrOff(join(packageRoot, "presets", "node.json"));
 
 assertValid(
 	testsRoot,
@@ -82,12 +100,11 @@ assertValid(
 		"fixtures/valid-for-each.ts",
 		"fixtures/valid-sort-without-compare.ts",
 		"fixtures/valid-naming-property-keys.ts",
-		"fixtures/valid-bare-import-first.ts"
+		"fixtures/valid-bare-import-first.ts",
+		"fixtures/valid-console-allowed.ts"
 	],
 	"base"
 );
-
-assertPassesErrorOnWarnings(testsRoot, ["fixtures/valid-naming-env.ts", "fixtures/valid-naming-const-component.tsx"], "naming");
 
 assertNoDefaultExportOff(testsRoot, ["fixtures/valid.config.ts", "fixtures/valid.config.js", "fixtures/valid-css-module.d.ts"], "config and ambient default export");
 
@@ -108,13 +125,11 @@ assertInvalidCases(
 		{ path: "fixtures/invalid-interface.ts", diagnostic: "useConsistentTypeDefinitions" },
 		{ path: "fixtures/invalid-floating-promise.ts", diagnostic: "noFloatingPromises" },
 		{ path: "fixtures/invalid-imports.ts", diagnostic: "organizeImports" },
-		{ path: "fixtures/invalid-math-min-max.ts", diagnostic: "useMathMinMax" },
 		{ path: "fixtures/invalid-loop-func.ts", diagnostic: "noLoopFunc" },
 		{ path: "fixtures/invalid-evolving-types.ts", diagnostic: "noEvolvingTypes" },
 		{ path: "fixtures/invalid-unassigned-variable.ts", diagnostic: "noUnassignedVariables" },
 		{ path: "fixtures/invalid-throw-new-error.ts", diagnostic: "useThrowNewError" },
 		{ path: "fixtures/invalid-error-cause.ts", diagnostic: "useErrorCause" },
-		{ path: "fixtures/invalid-inner-text.ts", diagnostic: "useDomNodeTextContent" },
 		{ path: "fixtures/invalid-property-init.css", diagnostic: "noInvalidPropertyInitValue" },
 		{ path: "fixtures/invalid-missing-throw.ts", diagnostic: "noMissingThrow" },
 		{ path: "fixtures/invalid-object-literal-comparison.ts", diagnostic: "noObjectLiteralComparison" },
@@ -135,16 +150,48 @@ assertInvalidCases(
 		{ path: "fixtures/invalid-duplicate-map-keys.yaml", diagnostic: "noDuplicateMapKeys" },
 		{ path: "fixtures/invalid-constant-comparison.ts", diagnostic: "noConstantComparisons" },
 		{ path: "fixtures/invalid-redundant-type-constituent.ts", diagnostic: "noRedundantTypeConstituents" },
-		{ path: "fixtures/invalid-non-exhaustive-switch.ts", diagnostic: "useExhaustiveSwitchCases" }
+		{ path: "fixtures/invalid-non-exhaustive-switch.ts", diagnostic: "useExhaustiveSwitchCases" },
+		{ path: "fixtures/invalid-array-literals.ts", diagnostic: "useArrayLiterals" },
+		{ path: "fixtures/invalid-console.ts", diagnostic: "noConsole" },
+		{ path: "fixtures/invalid-heading-level.md", diagnostic: "useConsistentHeadingLevel" },
+		{ path: "fixtures/invalid-top-level-heading.md", diagnostic: "useSingleTopLevelHeading" },
+		{ path: "fixtures/invalid-fenced-language.md", diagnostic: "useFencedCodeLanguage" },
+		{ path: "fixtures/invalid-exhaustive-dependencies.tsx", diagnostic: "useExhaustiveDependencies" },
+		{ path: "fixtures/invalid-self-closing.tsx", diagnostic: "useSelfClosingElements" },
+		{ path: "fixtures/invalid-non-null-assertion.ts", diagnostic: "noNonNullAssertion" },
+		{ path: "fixtures/invalid-key-with-click-events.tsx", diagnostic: "useKeyWithClickEvents" },
+		{ path: "fixtures/invalid-valid-anchor.tsx", diagnostic: "useValidAnchor" },
+		{ path: "fixtures/invalid-parse-int-radix.ts", diagnostic: "useParseIntRadix" },
+		{ path: "fixtures/invalid-useless-catch.ts", diagnostic: "noUselessCatch" },
+		{ path: "fixtures/invalid-useless-constructor.ts", diagnostic: "noUselessConstructor" },
+		{ path: "fixtures/invalid-useless-switch-case.ts", diagnostic: "noUselessSwitchCase" },
+		{ path: "fixtures/invalid-useless-ternary.ts", diagnostic: "noUselessTernary" },
+		{ path: "fixtures/invalid-useless-fragment.tsx", diagnostic: "noUselessFragments" },
+		{ path: "fixtures/invalid-flat-map-identity.ts", diagnostic: "noFlatMapIdentity" },
+		{ path: "fixtures/invalid-index-of.ts", diagnostic: "useIndexOf" },
+		{ path: "fixtures/invalid-literal-keys.ts", diagnostic: "useLiteralKeys" },
+		{ path: "fixtures/invalid-template.ts", diagnostic: "useTemplate" },
+		{ path: "fixtures/invalid-useless-string-raw.ts", diagnostic: "noUselessStringRaw" }
 	],
+	"error",
 	"base"
+);
+
+assertInvalidCases(
+	testsRoot,
+	[
+		{ path: "fixtures/invalid-math-min-max.ts", diagnostic: "useMathMinMax" },
+		{ path: "fixtures/invalid-inner-text.ts", diagnostic: "useDomNodeTextContent" }
+	],
+	"warn",
+	"recommended at warn, caught by --error-on-warnings"
 );
 
 const nodePresetRoot = join(testsRoot, "preset-node");
 
 assertValid(nodePresetRoot, ["fixtures/valid-node-protocol.ts"], "preset-node");
 
-assertInvalidCases(nodePresetRoot, [{ path: "fixtures/invalid-import-protocol.ts", diagnostic: "useNodejsImportProtocol" }], "preset-node");
+assertInvalidCases(nodePresetRoot, [{ path: "fixtures/invalid-import-protocol.ts", diagnostic: "useNodejsImportProtocol" }], "error", "preset-node");
 
 const sandbox = mkdtempSync(join(tmpdir(), "biome-config-"));
 
@@ -203,16 +250,6 @@ try {
 		process.exit(1);
 	}
 
-	writeFileSync(join(sandbox, "bad.md"), "# One\n\n### Skipped\n\n```\ncode\n```\n");
-
-	const bad = runCheck(sandbox, ["bad.md"]);
-	const badOutput = combinedOutput(bad);
-
-	if (!badOutput.includes("useConsistentHeadingLevel") || !badOutput.includes("useFencedCodeLanguage")) {
-		console.error("Expected Markdown nursery diagnostics:\n", bad.stdout, bad.stderr);
-		process.exit(1);
-	}
-
 	const consumer = join(sandbox, "consumer");
 
 	mkdirSync(join(consumer, ".claude"), { recursive: true });
@@ -250,6 +287,7 @@ try {
 		assertInvalidCases(
 			byName,
 			diagnostics.map(diagnostic => ({ path: "load.ts", diagnostic })),
+			"error",
 			`extends ${specifier}`
 		);
 	}
