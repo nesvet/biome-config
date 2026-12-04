@@ -13,6 +13,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Accept `@biomejs/biome` `~2.6.2`. `2.6.2` already parses every rule and option here; `2.6.0` and `2.6.1` were published without CLI binaries. The range stops before `2.7`: Biome promotes nursery rules in minor releases, a config that names a promoted rule does not load (`2.0.5` fails on `2.6` with “unknown key `noLoopFunc`”), and `^` let that happen.
 - **Breaking:** turn `noUndeclaredVariables` on at error. `javascript.globals: ["Bun"]` did nothing without it, and a typo in a `.js` file that `tsc` never reads went unnoticed.
 - **Breaking:** turn on the `react` domain's recommended rules in `*.jsx` and `*.tsx`, in place of `noChildrenProp` and `useJsxKeyInIterable` alone. A project without `react` in `package.json` now gets `useHookAtTopLevel`, `noArrayIndexKey`, `noRenderReturnValue`, `noDangerouslySetInnerHtml`, and the rest of the domain, as the README promised. Biome already turned them on in a project with `react`. `useExhaustiveDependencies` stays at warn.
+- Turn `noUnnecessaryConditions` off. The `types` domain turns it on, and since Biome `2.6.8` it reports every case of a `switch` over `Exclude<keyof …>` as unreachable and calls a field checked again after an `await` always truthy. The rest of the `types` domain stays on.
 - Drop settings that only repeated `recommended` or a Biome default, and the CSS `noUnknownProperty` in the JSX override. Lint and format results do not change.
 - Dev: `@biomejs/biome` `^2.6.10`. CI and publish pin Bun `1.4.5`.
 

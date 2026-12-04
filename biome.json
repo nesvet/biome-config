@@ -178,6 +178,7 @@
 					}
 				},
 				"noEvolvingTypes": "warn",
+				"noUnnecessaryConditions": "off",
 				"noUnassignedVariables": "error",
 				"noUnusedExpressions": "error",
 				"noVar": "error",
