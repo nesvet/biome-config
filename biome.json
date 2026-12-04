@@ -103,19 +103,24 @@
 				"noObjectLiteralComparison": "error",
 				"noRedundantTypeConstituents": "error",
 				"noReturnInFinally": "error",
+				"noSelfImport": "error",
 				"noUninvokedArrayCallback": "error",
+				"noUselessAssignment": "error",
+				"noUselessTypeAssertion": "error",
 				"useAwaitThenable": "error",
 				"useConsistentHeadingLevel": "error",
 				"useExhaustiveSwitchCases": "error",
 				"useFencedCodeLanguage": "error",
 				"useGlobalRegexInMatchAll": "error",
 				"useGlobalRegexInReplaceAll": "error",
+				"usePromiseRejectErrors": "error",
 				"useSingleTopLevelHeading": "error",
 				"useValidCharacterComparison": "error"
 			},
 			"correctness": {
 				"noUndeclaredVariables": "error",
 				"noUnusedImports": "error",
+				"noUnusedInstantiation": "error",
 				"noUnusedFunctionParameters": {
 					"level": "error",
 					"fix": "none"
@@ -214,13 +219,25 @@
 						"allow": ["info", "warn", "error", "group", "groupEnd"]
 					}
 				},
+				"noEmptyBlockStatements": "error",
 				"noEvolvingTypes": "error",
+				"noExportsInTest": "error",
+				"noFocusedTests": {
+					"level": "error",
+					"fix": "none"
+				},
+				"noImportCycles": "error",
+				"noSkippedTests": {
+					"level": "error",
+					"fix": "none"
+				},
 				"noUnnecessaryConditions": "off",
 				"noUnassignedVariables": "error",
 				"noUnusedExpressions": "error",
 				"noVar": "error",
 				"noTemplateCurlyInString": "error",
-				"useArraySortCompare": "off"
+				"useArraySortCompare": "off",
+				"useErrorMessage": "error"
 			}
 		}
 	},

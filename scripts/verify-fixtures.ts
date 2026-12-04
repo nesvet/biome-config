@@ -173,7 +173,18 @@ assertInvalidCases(
 		{ path: "fixtures/invalid-template.ts", diagnostic: "useTemplate" },
 		{ path: "fixtures/invalid-useless-string-raw.ts", diagnostic: "noUselessStringRaw" },
 		{ path: "fixtures/invalid-unused-parameter.ts", diagnostic: "noUnusedFunctionParameters" },
-		{ path: "fixtures/invalid-unused-variable.ts", diagnostic: "noUnusedVariables" }
+		{ path: "fixtures/invalid-unused-variable.ts", diagnostic: "noUnusedVariables" },
+		{ path: "fixtures/invalid-empty-block.ts", diagnostic: "noEmptyBlockStatements" },
+		{ path: "fixtures/invalid-focused-test.test.ts", diagnostic: "noFocusedTests" },
+		{ path: "fixtures/invalid-skipped-test.test.ts", diagnostic: "noSkippedTests" },
+		{ path: "fixtures/invalid-exports-in-test.test.ts", diagnostic: "noExportsInTest" },
+		{ path: "fixtures/invalid-error-message.ts", diagnostic: "useErrorMessage" },
+		{ path: "fixtures/invalid-unused-instantiation.ts", diagnostic: "noUnusedInstantiation" },
+		{ path: "fixtures/invalid-import-cycle-a.ts", diagnostic: "noImportCycles" },
+		{ path: "fixtures/invalid-useless-assignment.ts", diagnostic: "noUselessAssignment" },
+		{ path: "fixtures/invalid-promise-reject.ts", diagnostic: "usePromiseRejectErrors" },
+		{ path: "fixtures/invalid-self-import.ts", diagnostic: "noSelfImport" },
+		{ path: "fixtures/invalid-useless-type-assertion.ts", diagnostic: "noUselessTypeAssertion" }
 	],
 	"error",
 	"base"
@@ -252,7 +263,7 @@ try {
 		process.exit(1);
 	}
 
-	const unfixable = ["invalid-console.ts", "invalid-non-null-assertion.ts", "invalid-unused-parameter.ts", "invalid-unused-variable.ts", "invalid-exhaustive-dependencies.tsx"];
+	const unfixable = ["invalid-console.ts", "invalid-non-null-assertion.ts", "invalid-unused-parameter.ts", "invalid-unused-variable.ts", "invalid-exhaustive-dependencies.tsx", "invalid-skipped-test.test.ts", "invalid-focused-test.test.ts"];
 
 	for (const name of unfixable) {
 		copyFileSync(join(testsRoot, "fixtures", name), join(sandbox, name));
