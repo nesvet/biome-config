@@ -202,11 +202,12 @@
 		{
 			"includes": ["**/*.{jsx,tsx}"],
 			"linter": {
+				"domains": {
+					"react": "recommended"
+				},
 				"rules": {
 					"correctness": {
-						"useExhaustiveDependencies": "warn",
-						"noChildrenProp": "error",
-						"useJsxKeyInIterable": "error"
+						"useExhaustiveDependencies": "warn"
 					},
 					"a11y": {
 						"useKeyWithClickEvents": "warn",

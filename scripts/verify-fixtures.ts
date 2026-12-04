@@ -85,6 +85,7 @@ assertInvalidCases(
 		{ path: "fixtures/invalid-implied-eval.ts", diagnostic: "noImpliedEval" },
 		{ path: "fixtures/invalid-undeclared-variable.js", diagnostic: "noUndeclaredVariables" },
 		{ path: "fixtures/invalid-react-key.tsx", diagnostic: "useJsxKeyInIterable" },
+		{ path: "fixtures/invalid-hook-conditional.tsx", diagnostic: "useHookAtTopLevel" },
 		{ path: "fixtures/invalid-unused-import.ts", diagnostic: "noUnusedImports" },
 		{ path: "fixtures/invalid-parameter-assign.ts", diagnostic: "noParameterAssign" },
 		{ path: "fixtures/invalid-interface.ts", diagnostic: "useConsistentTypeDefinitions" },
