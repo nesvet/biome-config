@@ -179,6 +179,7 @@ assertValid(
 		"fixtures/valid-log-only-catch.ts",
 		"fixtures/valid-private-modifier.ts",
 		"fixtures/valid-taste.tsx",
+		"fixtures/valid-taste-off.ts",
 	],
 	"base",
 );
@@ -510,14 +511,6 @@ assertInvalidCases(
 			path: "fixtures/invalid-important-style.css",
 			diagnostic: "noImportantStyles",
 		},
-		{
-			path: "fixtures/invalid-this-in-static.ts",
-			diagnostic: "noThisInStatic",
-		},
-		{
-			path: "fixtures/invalid-optional-chain.ts",
-			diagnostic: "useOptionalChain",
-		},
 		{ path: "fixtures/invalid-const-assign.ts", diagnostic: "noConstAssign" },
 		{
 			path: "fixtures/invalid-constant-clamp.ts",
@@ -579,7 +572,6 @@ assertInvalidCases(
 		{ path: "fixtures/invalid-sparse-array.ts", diagnostic: "noSparseArray" },
 		{ path: "fixtures/invalid-var.ts", diagnostic: "noVar" },
 		{ path: "fixtures/invalid-is-array.ts", diagnostic: "useIsArray" },
-		{ path: "fixtures/invalid-math-min-max.ts", diagnostic: "useMathMinMax" },
 		{
 			path: "fixtures/invalid-inner-text.ts",
 			diagnostic: "useDomNodeTextContent",
@@ -787,8 +779,6 @@ try {
 		"invalid-aria-props.tsx",
 		"invalid-aria-role.tsx",
 		"invalid-important-style.css",
-		"invalid-this-in-static.ts",
-		"invalid-optional-chain.ts",
 		"invalid-const-assign.ts",
 		"invalid-constant-clamp.ts",
 		"invalid-builtin-instantiation.ts",
@@ -820,7 +810,6 @@ try {
 		"invalid-throw-new-error.ts",
 		"invalid-unused-import.ts",
 		"invalid-useless-ternary.ts",
-		"invalid-math-min-max.ts",
 		"invalid-inner-text.ts",
 	];
 

@@ -115,10 +115,7 @@
 					"level": "error",
 					"fix": "none"
 				},
-				"noThisInStatic": {
-					"level": "error",
-					"fix": "none"
-				},
+				"noThisInStatic": "off",
 				"noUselessCatch": "error",
 				"noUselessConstructor": "error",
 				"noUselessFragments": "error",
@@ -128,14 +125,8 @@
 					"level": "error",
 					"fix": "none"
 				},
-				"useMathMinMax": {
-					"level": "error",
-					"fix": "none"
-				},
-				"useOptionalChain": {
-					"level": "error",
-					"fix": "none"
-				}
+				"useMathMinMax": "off",
+				"useOptionalChain": "off"
 			},
 			"nursery": {
 				"noAccidentalBitwiseOperators": {
@@ -352,6 +343,7 @@
 					"level": "error",
 					"fix": "none"
 				},
+				"useTemplate": "off",
 				"useThrowOnlyError": "error",
 				"noDefaultExport": "error"
 			},

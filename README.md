@@ -3,7 +3,7 @@
 [![CI](https://github.com/nesvet/biome-config/actions/workflows/ci.yaml/badge.svg)](https://github.com/nesvet/biome-config/actions/workflows/ci.yaml)
 [![npm](https://img.shields.io/npm/v/@nesvet/biome-config)](https://www.npmjs.com/package/@nesvet/biome-config)
 
-My [Biome](https://biomejs.dev/) config, tuned for code that LLM agents write and read. A rule this config turns on catches a defect, dead code or drift from a convention. Biome's recommended taste rules, such as `useTemplate`, stay at Biome's `info` level, which never fails a run.
+My [Biome](https://biomejs.dev/) config, tuned for code that LLM agents write and read. A rule this config turns on catches a defect, dead code or drift from a convention. Taste rules are off when their autofix could change behaviour (`useTemplate`, `useOptionalChain`, `useMathMinMax`, `noThisInStatic`); others, such as `useLiteralKeys` and `useIndexOf`, stay at Biome's `info` level, which never fails a run.
 
 Every rule this config sets is `error` or `off`, never `warn` or `info`, because an agent treats a run that passes as done. When a rule fails a run and its autofix could change what the code does or hide the finding, the fix is disabled (`fix: "none"`): `--write --unsafe` no longer adds `await` to a floating Promise, `10` to `parseInt`, `throw` before `new Error()`, or a throwing `case` to a `switch`, and leaves the finding for the agent. Biome has no `fix` setting for `noDuplicateObjectKeys` and `useAriaActivedescendantWithTabindex`, so `--write --unsafe` still deletes a duplicate key and adds `tabIndex`. Biome's recommended `info` rules keep their fixes, and `--write --unsafe` applies them. The formatter uses Biome's defaults, which is close to what models write unprompted. `type` over `interface`.
 
