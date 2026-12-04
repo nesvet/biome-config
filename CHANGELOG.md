@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [4.0.0] - 2026-12-04
+
 ### Changed
 
 - Point `$schema` in `biome.json` and `presets/node.json` at `configuration_schema.json` from the installed `@biomejs/biome`. Biome compares the version in a `biomejs.dev` schema URL with its own, so every consumer on a Biome other than `2.6.4` saw a "schema version does not match" notice for a file in `node_modules` they cannot migrate.
@@ -85,7 +87,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Initial release.
 
-[Unreleased]: https://github.com/nesvet/biome-config/compare/3.0.2...HEAD
+[Unreleased]: https://github.com/nesvet/biome-config/compare/4.0.0...HEAD
+[4.0.0]: https://github.com/nesvet/biome-config/compare/3.0.2...4.0.0
 [3.0.2]: https://github.com/nesvet/biome-config/compare/3.0.1...3.0.2
 [3.0.1]: https://github.com/nesvet/biome-config/compare/3.0.0...3.0.1
 [3.0.0]: https://github.com/nesvet/biome-config/compare/2.0.5...3.0.0
