@@ -584,6 +584,34 @@ assertInvalidCases(
 			path: "fixtures/invalid-inner-text.ts",
 			diagnostic: "useDomNodeTextContent",
 		},
+		{
+			path: "fixtures/invalid-accidental-bitwise.ts",
+			diagnostic: "noAccidentalBitwiseOperators",
+		},
+		{
+			path: "fixtures/invalid-array-delete.ts",
+			diagnostic: "noArrayDelete",
+		},
+		{
+			path: "fixtures/invalid-base-to-string.ts",
+			diagnostic: "noBaseToString",
+		},
+		{
+			path: "fixtures/invalid-chained-comparison.ts",
+			diagnostic: "noChainedComparison",
+		},
+		{
+			path: "fixtures/invalid-duplicate-if-branches.ts",
+			diagnostic: "noDuplicateIfBranches",
+		},
+		{
+			path: "fixtures/invalid-mismatched-map-key.ts",
+			diagnostic: "noMismatchedMapKey",
+		},
+		{
+			path: "fixtures/invalid-xor-exponentiation.ts",
+			diagnostic: "noXorAsExponentiation",
+		},
 	],
 	"error",
 	"base",
@@ -744,6 +772,9 @@ try {
 		"invalid-focused-test.test.ts",
 		"invalid-log-only-catch.ts",
 		"invalid-private-modifier.ts",
+		"invalid-accidental-bitwise.ts",
+		"invalid-array-delete.ts",
+		"invalid-xor-exponentiation.ts",
 		"invalid-access-key.tsx",
 		"invalid-aria-hidden-on-focusable.tsx",
 		"invalid-autofocus.tsx",

@@ -13,7 +13,7 @@ Run Biome with `--error-on-warnings`. Some recommended rules stay at Biome's own
 biome check --error-on-warnings .
 ```
 
-Needs `@biomejs/biome` `~2.6.8`. Biome moves rules out of nursery in minor releases, and a config that names a moved rule stops loading, so each Biome minor gets its own config release.
+Needs `@biomejs/biome` `~2.6.10`. Biome moves rules out of nursery in minor releases, and a config that names a moved rule stops loading, so each Biome minor gets its own config release.
 
 Markdown and YAML are in the same check. GitHub Flavored Markdown stays, including a leading `---` frontmatter block. Ordinary YAML strings use double quotes. Fenced JavaScript is formatted like the rest of your code, and those snippets are not linted. Paragraphs stay on the lines you wrote. Table columns are aligned.
 

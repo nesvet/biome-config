@@ -138,16 +138,27 @@
 				}
 			},
 			"nursery": {
+				"noAccidentalBitwiseOperators": {
+					"level": "error",
+					"fix": "none"
+				},
+				"noArrayDelete": {
+					"level": "error",
+					"fix": "none"
+				},
 				"noAsyncPromiseFinally": "error",
 				"noAwaitInPromiseMethods": {
 					"level": "error",
 					"fix": "none"
 				},
+				"noBaseToString": "error",
 				"noBooleanSortComparator": {
 					"level": "error",
 					"fix": "none"
 				},
+				"noChainedComparison": "error",
 				"noConstantComparisons": "error",
+				"noDuplicateIfBranches": "error",
 				"noDuplicateMapKeys": "error",
 				"noErasingOperation": "error",
 				"noFloatingPromises": {
@@ -160,6 +171,7 @@
 				"noInvalidRemoveEventListener": "error",
 				"noLateCurrentTargetAccess": "error",
 				"noLateEventControl": "error",
+				"noMismatchedMapKey": "error",
 				"noMissingThrow": {
 					"level": "error",
 					"fix": "none"
@@ -176,6 +188,10 @@
 				"noUninvokedArrayCallback": "error",
 				"noUselessAssignment": "error",
 				"noUselessTypeAssertion": "error",
+				"noXorAsExponentiation": {
+					"level": "error",
+					"fix": "none"
+				},
 				"useAwaitThenable": "error",
 				"useCatchErrorName": "error",
 				"useConsistentHeadingLevel": "error",

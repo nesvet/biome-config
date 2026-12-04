@@ -44,7 +44,7 @@
 		"check:tests": "bun scripts/verify-fixtures.ts"
 	},
 	"peerDependencies": {
-		"@biomejs/biome": "~2.6.8"
+		"@biomejs/biome": "~2.6.10"
 	},
 	"devDependencies": {
 		"@biomejs/biome": "^2.6.10"
