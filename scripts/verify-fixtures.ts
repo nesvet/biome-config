@@ -63,7 +63,11 @@ function assertInvalidCases(cwd: string, cases: InvalidFixture[], label: string)
 	}
 }
 
-assertValid(testsRoot, ["fixtures/valid.ts", "fixtures/react.tsx", "fixtures/valid-unused-underscore.ts", "fixtures/valid-fs-import.ts", "fixtures/valid-type.ts", "fixtures/valid-imports.ts", "fixtures/sibling.ts", "fixtures/valid-naming-env.ts", "fixtures/valid-naming-const-component.tsx"], "base");
+assertValid(
+	testsRoot,
+	["fixtures/valid.ts", "fixtures/react.tsx", "fixtures/valid-unused-underscore.ts", "fixtures/valid-fs-import.ts", "fixtures/valid-type.ts", "fixtures/valid-imports.ts", "fixtures/sibling.ts", "fixtures/valid-naming-env.ts", "fixtures/valid-naming-const-component.tsx", "fixtures/valid-bun-global.js"],
+	"base"
+);
 
 assertPassesErrorOnWarnings(testsRoot, ["fixtures/valid-naming-env.ts", "fixtures/valid-naming-const-component.tsx"], "naming");
 
@@ -79,6 +83,7 @@ assertInvalidCases(
 		{ path: "fixtures/invalid-default-export.ts", diagnostic: "noDefaultExport" },
 		{ path: "fixtures/invalid-eval.ts", diagnostic: "noGlobalEval" },
 		{ path: "fixtures/invalid-implied-eval.ts", diagnostic: "noImpliedEval" },
+		{ path: "fixtures/invalid-undeclared-variable.js", diagnostic: "noUndeclaredVariables" },
 		{ path: "fixtures/invalid-react-key.tsx", diagnostic: "useJsxKeyInIterable" },
 		{ path: "fixtures/invalid-unused-import.ts", diagnostic: "noUnusedImports" },
 		{ path: "fixtures/invalid-parameter-assign.ts", diagnostic: "noParameterAssign" },

@@ -87,6 +87,7 @@
 				"useSingleTopLevelHeading": "warn"
 			},
 			"correctness": {
+				"noUndeclaredVariables": "error",
 				"noUnusedImports": "error",
 				"noUnusedFunctionParameters": "error",
 				"noUnusedVariables": "error"

@@ -22,7 +22,7 @@ bun add -d @nesvet/biome-config @biomejs/biome
 
 `/node` requires the `node:` import protocol. Drop `/node` if you don't want that.
 
-`Bun` is a known global. Imports are grouped (bun/node, packages, aliases, paths, CSS) with no blank lines between groups. Floating Promises are errors. CommonJS is an error. JSX files get React and a11y rules even if `react` is not in `package.json`.
+An undeclared name is an error; `Bun` is a known global. Imports are grouped (bun/node, packages, aliases, paths, CSS) with no blank lines between groups. Floating Promises are errors. CommonJS is an error. JSX files get React and a11y rules even if `react` is not in `package.json`.
 
 Do not append `/biome.json` to `extends`.
 
