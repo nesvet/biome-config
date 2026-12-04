@@ -211,7 +211,6 @@
 					"level": "error",
 					"fix": "none"
 				},
-				"noUndeclaredVariables": "error",
 				"noUnusedImports": {
 					"level": "error",
 					"fix": "none"
@@ -419,6 +418,16 @@
 			"linter": {
 				"domains": {
 					"react": "recommended"
+				}
+			}
+		},
+		{
+			"includes": ["**/*.{js,jsx,mjs,cjs}"],
+			"linter": {
+				"rules": {
+					"correctness": {
+						"noUndeclaredVariables": "error"
+					}
 				}
 			}
 		},

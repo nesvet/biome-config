@@ -30,7 +30,7 @@ bun add -d @nesvet/biome-config @biomejs/biome
 
 `/node` requires the `node:` import protocol. Drop `/node` if you don't want that.
 
-An undeclared name is an error; `Bun` is a known global. Imports are grouped (bun/node, packages, aliases, paths, CSS) with no blank lines between groups; side-effect imports such as `import "./setup.ts"` stay where they are. Floating Promises are errors. CommonJS is an error. JSX files get React and a11y rules even if `react` is not in `package.json`.
+In `.js`, `.jsx`, `.mjs` and `.cjs` files an undeclared name is an error, and `Bun` is a known global. TypeScript files leave that to `tsc`, which also sees globals declared in a `.d.ts`. Imports are grouped (bun/node, packages, aliases, paths, CSS) with no blank lines between groups; side-effect imports such as `import "./setup.ts"` stay where they are. Floating Promises are errors. CommonJS is an error. JSX files get React and a11y rules even if `react` is not in `package.json`.
 
 Do not append `/biome.json` to `extends`.
 

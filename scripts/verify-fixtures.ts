@@ -163,6 +163,8 @@ assertValid(
 		"fixtures/valid-naming-const-component.tsx",
 		"fixtures/valid-naming-local-constant.ts",
 		"fixtures/valid-bun-global.js",
+		"fixtures/valid-ambient-global.d.ts",
+		"fixtures/valid-ambient-global.ts",
 		"fixtures/valid-exclude-switch.ts",
 		"fixtures/valid-braceless-if.ts",
 		"fixtures/valid-async-without-await.ts",
@@ -215,6 +217,10 @@ assertInvalidCases(
 		{ path: "fixtures/invalid-implied-eval.ts", diagnostic: "noImpliedEval" },
 		{
 			path: "fixtures/invalid-undeclared-variable.js",
+			diagnostic: "noUndeclaredVariables",
+		},
+		{
+			path: "fixtures/invalid-undeclared-variable.mjs",
 			diagnostic: "noUndeclaredVariables",
 		},
 		{
