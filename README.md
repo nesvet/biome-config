@@ -129,10 +129,6 @@ Enforces taste, and its unsafe fix can change results:
 
 `useArraySortCompare` is off by name too, because the `types` domain would turn it on.
 
-## Versioning
-
-A change that can make code that passed fail is a major release: a rule turned on or raised to `error`, a stricter rule option, a higher floor for the Biome peer range, or a change in what `--write --unsafe` rewrites. Loosening, such as turning a rule off or allowing a pattern, is a minor or patch release, because a passing run stays passing. Documentation and fixtures are patch releases. Every release is in the [changelog](CHANGELOG.md).
-
 ## Contributing
 
 [CONTRIBUTING.md](CONTRIBUTING.md)
