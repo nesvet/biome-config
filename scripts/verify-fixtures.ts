@@ -110,7 +110,27 @@ assertInvalidCases(
 		{ path: "fixtures/invalid-throw-new-error.ts", diagnostic: "useThrowNewError" },
 		{ path: "fixtures/invalid-error-cause.ts", diagnostic: "useErrorCause" },
 		{ path: "fixtures/invalid-inner-text.ts", diagnostic: "useDomNodeTextContent" },
-		{ path: "fixtures/invalid-property-init.css", diagnostic: "noInvalidPropertyInitValue" }
+		{ path: "fixtures/invalid-property-init.css", diagnostic: "noInvalidPropertyInitValue" },
+		{ path: "fixtures/invalid-missing-throw.ts", diagnostic: "noMissingThrow" },
+		{ path: "fixtures/invalid-object-literal-comparison.ts", diagnostic: "noObjectLiteralComparison" },
+		{ path: "fixtures/invalid-uninvoked-array-callback.ts", diagnostic: "noUninvokedArrayCallback" },
+		{ path: "fixtures/invalid-replace-all-regex.ts", diagnostic: "useGlobalRegexInReplaceAll" },
+		{ path: "fixtures/invalid-match-all-regex.ts", diagnostic: "useGlobalRegexInMatchAll" },
+		{ path: "fixtures/invalid-fetch-options.ts", diagnostic: "noInvalidFetchOptions" },
+		{ path: "fixtures/invalid-remove-event-listener.ts", diagnostic: "noInvalidRemoveEventListener" },
+		{ path: "fixtures/invalid-await-in-promise-methods.ts", diagnostic: "noAwaitInPromiseMethods" },
+		{ path: "fixtures/invalid-async-promise-finally.ts", diagnostic: "noAsyncPromiseFinally" },
+		{ path: "fixtures/invalid-return-in-finally.ts", diagnostic: "noReturnInFinally" },
+		{ path: "fixtures/invalid-boolean-sort-comparator.ts", diagnostic: "noBooleanSortComparator" },
+		{ path: "fixtures/invalid-erasing-operation.ts", diagnostic: "noErasingOperation" },
+		{ path: "fixtures/invalid-number-argument-range.ts", diagnostic: "noNumberArgumentOutOfRange" },
+		{ path: "fixtures/invalid-character-comparison.ts", diagnostic: "useValidCharacterComparison" },
+		{ path: "fixtures/invalid-late-event-control.ts", diagnostic: "noLateEventControl" },
+		{ path: "fixtures/invalid-late-current-target.ts", diagnostic: "noLateCurrentTargetAccess" },
+		{ path: "fixtures/invalid-duplicate-map-keys.yaml", diagnostic: "noDuplicateMapKeys" },
+		{ path: "fixtures/invalid-constant-comparison.ts", diagnostic: "noConstantComparisons" },
+		{ path: "fixtures/invalid-redundant-type-constituent.ts", diagnostic: "noRedundantTypeConstituents" },
+		{ path: "fixtures/invalid-non-exhaustive-switch.ts", diagnostic: "useExhaustiveSwitchCases" }
 	],
 	"base"
 );
