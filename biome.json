@@ -89,6 +89,7 @@
 				"noUselessAssignment": "error",
 				"noUselessTypeAssertion": "error",
 				"useAwaitThenable": "error",
+				"useCatchErrorName": "error",
 				"useConsistentHeadingLevel": "error",
 				"useExhaustiveSwitchCases": "error",
 				"useFencedCodeLanguage": "error",

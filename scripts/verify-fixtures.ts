@@ -147,6 +147,7 @@ assertValid(
 		"fixtures/valid-console-allowed.ts",
 		"fixtures/valid-fit-function.ts",
 		"fixtures/valid-test.test.ts",
+		"fixtures/valid-catch-error-name.ts",
 	],
 	"base",
 );
@@ -430,6 +431,10 @@ assertInvalidCases(
 			diagnostic: "usePromiseRejectErrors",
 		},
 		{ path: "fixtures/invalid-self-import.ts", diagnostic: "noSelfImport" },
+		{
+			path: "fixtures/invalid-catch-error-name.ts",
+			diagnostic: "useCatchErrorName",
+		},
 		{
 			path: "fixtures/invalid-useless-type-assertion.ts",
 			diagnostic: "noUselessTypeAssertion",
