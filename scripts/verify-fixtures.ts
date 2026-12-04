@@ -104,15 +104,27 @@ function assertErrorOrOff(configPath: string): void {
 function assertInvalidCases(
 	cwd: string,
 	cases: InvalidFixture[],
-	level: "error" | "warn",
 	label: string,
 ): void {
 	for (const { path, diagnostic } of cases) {
-		const result = runCheck(cwd, [path], [`--diagnostic-level=${level}`]);
+		const result = runCheck(
+			cwd,
+			[path],
+			["--colors=off", "--max-diagnostics=none", "--reporter=json"],
+		);
+		const report = JSON.parse(result.stdout || "{}") as {
+			diagnostics?: { category: string; severity: string }[];
+		};
+		const found = report.diagnostics?.some(
+			(entry) =>
+				entry.severity === "error" &&
+				/^(lint|assist)\//.test(entry.category) &&
+				entry.category.endsWith(`/${diagnostic}`),
+		);
 
-		if (!combinedOutput(result).includes(diagnostic)) {
+		if (result.status !== 1 || !found) {
 			console.error(
-				`Expected ${diagnostic} at ${level} or above (${label}): ${path}\n`,
+				`Expected ${diagnostic} at error and exit 1 (${label}): ${path}\n`,
 				result.stdout,
 				result.stderr,
 			);
@@ -605,15 +617,32 @@ assertInvalidCases(
 			diagnostic: "noXorAsExponentiation",
 		},
 	],
-	"error",
 	"base",
 );
 
 assertInvalidCases(
 	testsRoot,
-	[{ path: "fixtures/invalid-explicit-any.ts", diagnostic: "noExplicitAny" }],
-	"warn",
-	"recommended at warn, caught by --error-on-warnings",
+	[
+		{ path: "fixtures/invalid-explicit-any.ts", diagnostic: "noExplicitAny" },
+		{ path: "fixtures/invalid-ts-ignore.ts", diagnostic: "noTsIgnore" },
+		{
+			path: "fixtures/invalid-collection-brackets.ts",
+			diagnostic: "noCollectionBracketAccess",
+		},
+		{
+			path: "fixtures/invalid-duplicate-type.ts",
+			diagnostic: "noDuplicateTypeConstituents",
+		},
+		{
+			path: "fixtures/invalid-duplicate-export.ts",
+			diagnostic: "noDuplicateExports",
+		},
+		{
+			path: "fixtures/invalid-empty-re-export.ts",
+			diagnostic: "noUselessReExportAll",
+		},
+	],
+	"stricter rules",
 );
 
 assertPluginFindings(
@@ -643,7 +672,6 @@ assertInvalidCases(
 			diagnostic: "useNodejsImportProtocol",
 		},
 	],
-	"error",
 	"preset-node",
 );
 
@@ -799,6 +827,8 @@ try {
 		"invalid-global-is-nan.ts",
 		"invalid-misrefactored-shorthand.ts",
 		"invalid-sparse-array.ts",
+		"invalid-ts-ignore.ts",
+		"invalid-collection-brackets.ts",
 		"invalid-var.ts",
 		"invalid-is-array.ts",
 		"invalid-floating-promise.ts",
@@ -888,13 +918,25 @@ try {
 	}
 
 	const source =
-		'import { readFile } from "fs/promises";\n\nexport function load(path: string) {\n\tconst file_path = path;\n\treturn readFile(file_path, "utf8");\n}\n';
+		'import { readFile } from "fs/promises";\n\nexport function load(path: string) {\n\tconst file_path = path;\n\tnew Buffer(1);\n\treturn readFile(file_path, "utf8");\n}\n';
 
 	const byNameConsumers = [
 		{ specifier: "@nesvet/biome-config", diagnostics: ["useNamingConvention"] },
 		{
+			specifier: "@nesvet/biome-config/bun",
+			diagnostics: [
+				"useNamingConvention",
+				"useNodejsImportProtocol",
+				"noBufferConstructor",
+			],
+		},
+		{
 			specifier: "@nesvet/biome-config/node",
-			diagnostics: ["useNamingConvention", "useNodejsImportProtocol"],
+			diagnostics: [
+				"useNamingConvention",
+				"useNodejsImportProtocol",
+				"noBufferConstructor",
+			],
 		},
 	];
 
@@ -910,7 +952,6 @@ try {
 		assertInvalidCases(
 			byName,
 			diagnostics.map((diagnostic) => ({ path: "load.ts", diagnostic })),
-			"error",
 			`extends ${specifier}`,
 		);
 

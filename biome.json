@@ -125,6 +125,7 @@
 					"level": "error",
 					"fix": "none"
 				},
+				"useLiteralKeys": "off",
 				"useMathMinMax": "off",
 				"useOptionalChain": "off"
 			},
@@ -148,9 +149,12 @@
 					"fix": "none"
 				},
 				"noChainedComparison": "error",
+				"noCollectionBracketAccess": { "level": "error", "fix": "none" },
 				"noConstantComparisons": "error",
+				"noDuplicateExports": "error",
 				"noDuplicateIfBranches": "error",
 				"noDuplicateMapKeys": "error",
+				"noDuplicateTypeConstituents": "error",
 				"noErasingOperation": "error",
 				"noFloatingPromises": {
 					"level": "error",
@@ -178,6 +182,7 @@
 				"noSelfImport": "error",
 				"noUninvokedArrayCallback": "error",
 				"noUselessAssignment": "error",
+				"noUselessReExportAll": "error",
 				"noUselessTypeAssertion": "error",
 				"noXorAsExponentiation": {
 					"level": "error",
@@ -378,6 +383,7 @@
 				},
 				"noEmptyBlockStatements": "error",
 				"noEvolvingTypes": "error",
+				"noExplicitAny": "error",
 				"noImportCycles": "error",
 				"noMisrefactoredShorthandAssign": {
 					"level": "error",
@@ -399,6 +405,7 @@
 					"fix": "none"
 				},
 				"noTemplateCurlyInString": "error",
+				"noTsIgnore": { "level": "error", "fix": "none" },
 				"useArraySortCompare": "off",
 				"useErrorMessage": "error",
 				"useIsArray": {

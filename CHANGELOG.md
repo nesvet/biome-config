@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Export `@nesvet/biome-config/bun` as an alias for the Node preset.
+- **Breaking:** report bracket access on collections, conflicting or empty re-exports, and duplicate type constituents. Disable `useLiteralKeys` so unsafe writes preserve collection bracket access findings.
+- **Breaking:** make explicit `any` and `@ts-ignore` errors. Keep `@ts-ignore` visible during autofix. Both server presets reject the deprecated `Buffer` constructor.
+
 ## [4.1.0] - 2026-12-04
 
 `4.0.0` is deprecated: its README promised that fixes which change behaviour were off, and several were still on. Some entries below are breaking for a project already on `4.0.0`; they ship in a minor release because `4.0.0` was out for a few hours and is superseded by this one.

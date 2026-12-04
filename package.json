@@ -26,6 +26,7 @@
 	"type": "module",
 	"exports": {
 		".": "./biome.json",
+		"./bun": "./presets/node.json",
 		"./node": "./presets/node.json"
 	},
 	"files": [
@@ -39,7 +40,7 @@
 		"access": "public"
 	},
 	"scripts": {
-		"check": "biome check biome.json package.json plugins presets scripts .github CHANGELOG.md CODE_OF_CONDUCT.md CONTRIBUTING.md README.md SECURITY.md",
+		"check": "bun scripts/check-suppressions.ts && biome ci --error-on-warnings biome.json package.json plugins presets scripts .github CHANGELOG.md CODE_OF_CONDUCT.md CONTRIBUTING.md README.md SECURITY.md",
 		"check:fix": "biome check --write biome.json package.json plugins presets scripts .github CHANGELOG.md CODE_OF_CONDUCT.md CONTRIBUTING.md README.md SECURITY.md",
 		"check:tests": "bun scripts/verify-fixtures.ts"
 	},
