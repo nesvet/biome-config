@@ -42,6 +42,12 @@ Monorepo package:
 }
 ```
 
+Test rules run only in test files: `*.test.*`, `*.spec.*`, `*_test.*`, `*_spec.*` and anything under `__tests__/`, the defaults of bun:test, Vitest, Jest and Playwright. There `.only`, `.skip`, exports, duplicate hooks and duplicate test titles are errors. Elsewhere a function named `fit` is just a function, even when `vitest` or `jest` is a dependency.
+
+A caught error is named `error`, a name ending in `Error`, `error_`, or `_` when unused.
+
+Two GritQL plugins ship with the config and load through `extends` with no setup: a `.catch()` that only logs (`.catch(console.error)`, or an arrow whose body is one `console` call) and the TypeScript `private` modifier, including constructor parameter properties, are errors. Use `#name` instead of `private`. A `private constructor` passes. To silence one case, write `// biome-ignore lint/plugin/no-log-only-catch: <reason>` or `lint/plugin/no-private-modifier`. The plugins add about 2 ms to a run over 130 files.
+
 Override anything in your own `biome.json`. Files matching `*.config.ts` / `*.config.js` (and `.mjs`, `.cjs`, `.mts`, `.cts`) and `*.d.ts` may use a default export: `noDefaultExport` is off there. Tool configs need it, and `declare module "*.css"` is how CSS modules are typed. Those files still format and lint. Object literal and type property names are not checked, since they often mirror an API or env keys. A `const` may be PascalCase; a `let` may not. An empty block needs a comment inside it. `.claude/settings.local.json`, which Claude Code writes per machine and keeps out of git, is neither formatted nor linted.
 
 ## Contributing
