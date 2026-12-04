@@ -23,7 +23,7 @@ Thanks for considering it. This is a solo project, so help is useful.
 
 ## Code style
 
-The published `biome.json` is the style. Tabs, double quotes, `type` over `interface`, no trailing commas. Valid fixtures must pass `biome check --diagnostic-level=info`. Invalid fixtures must name the diagnostic they expect.
+The published `biome.json` is the style: Biome's formatter defaults and `type` over `interface`. A rule in the config is `error` or `off`. Valid fixtures must pass `biome check --error-on-warnings`. Invalid fixtures must name the diagnostic they expect, and it must be an error.
 
 ## After your PR
 

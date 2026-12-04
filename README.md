@@ -3,7 +3,15 @@
 [![CI](https://github.com/nesvet/biome-config/actions/workflows/ci.yaml/badge.svg)](https://github.com/nesvet/biome-config/actions/workflows/ci.yaml)
 [![npm](https://img.shields.io/npm/v/@nesvet/biome-config)](https://www.npmjs.com/package/@nesvet/biome-config)
 
-My [Biome](https://biomejs.dev/) config. Tabs, double quotes, `type` over `interface`, no trailing commas, almost no wrapping (`lineWidth: 320`).
+My [Biome](https://biomejs.dev/) config, tuned for code that LLM agents write and read. A rule earns a place only if it catches a bug or dead code; rules that enforce taste are off.
+
+Every rule this config sets is `error` or `off`, never `warn` or `info`, because an agent treats a run that passes as done. Autofixes that would hide a finding or change behaviour are disabled (`fix: "none"`) on `noConsole`, `noUnusedVariables`, `noUnusedFunctionParameters`, `noNonNullAssertion`, `useExhaustiveDependencies`, `noSkippedTests` and `noFocusedTests`, so `--write --unsafe` leaves them for the agent to fix. The formatter uses Biome's defaults, which is close to what models write unprompted. `type` over `interface`.
+
+Run Biome with `--error-on-warnings`. Some recommended rules stay at Biome's own `warn` level, and unused suppression comments are warnings too; without the flag they do not fail the run.
+
+```sh
+biome check --error-on-warnings .
+```
 
 Needs `@biomejs/biome` `~2.6.8`. Biome moves rules out of nursery in minor releases, and a config that names a moved rule stops loading, so each Biome minor gets its own config release.
 
@@ -22,7 +30,7 @@ bun add -d @nesvet/biome-config @biomejs/biome
 
 `/node` requires the `node:` import protocol. Drop `/node` if you don't want that.
 
-An undeclared name is an error; `Bun` is a known global. Imports are grouped (bun/node, packages, aliases, paths, CSS) with no blank lines between groups. Floating Promises are errors. CommonJS is an error. JSX files get React and a11y rules even if `react` is not in `package.json`.
+An undeclared name is an error; `Bun` is a known global. Imports are grouped (bun/node, packages, aliases, paths, CSS) with no blank lines between groups; side-effect imports such as `import "./setup.ts"` stay where they are. Floating Promises are errors. CommonJS is an error. JSX files get React and a11y rules even if `react` is not in `package.json`.
 
 Do not append `/biome.json` to `extends`.
 
@@ -34,7 +42,7 @@ Monorepo package:
 }
 ```
 
-Override anything in your own `biome.json`. Files matching `*.config.ts` / `*.config.js` (and `.mjs`, `.cjs`, `.mts`, `.cts`) and `*.d.ts` may use a default export: `noDefaultExport` is off there. Tool configs need it, and `declare module "*.css"` is how CSS modules are typed. Those files still format and lint. Object and type property names may be CONSTANT_CASE (POSIX env keys) and may start with `_` or `$`. A `const` may be PascalCase; a `let` may not. `.claude/settings.local.json`, which Claude Code writes per machine and keeps out of git, is neither formatted nor linted.
+Override anything in your own `biome.json`. Files matching `*.config.ts` / `*.config.js` (and `.mjs`, `.cjs`, `.mts`, `.cts`) and `*.d.ts` may use a default export: `noDefaultExport` is off there. Tool configs need it, and `declare module "*.css"` is how CSS modules are typed. Those files still format and lint. Object literal and type property names are not checked, since they often mirror an API or env keys. A `const` may be PascalCase; a `let` may not. An empty block needs a comment inside it. `.claude/settings.local.json`, which Claude Code writes per machine and keeps out of git, is neither formatted nor linted.
 
 ## Contributing
 
