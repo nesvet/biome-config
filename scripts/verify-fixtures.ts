@@ -1,5 +1,5 @@
 import { type SpawnSyncReturns, spawnSync } from "node:child_process";
-import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { copyFileSync, cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -182,6 +182,33 @@ try {
 	if (local.status !== 0) {
 		console.error("Expected .claude/settings.local.json to be skipped even when the consumer sets its own files.includes:\n", local.stdout, local.stderr);
 		process.exit(1);
+	}
+
+	const installed = join(sandbox, "node_modules", "@nesvet", "biome-config");
+	const { files } = JSON.parse(readFileSync(join(packageRoot, "package.json"), "utf8")) as { files: string[] };
+
+	for (const entry of ["package.json", ...files]) {
+		cpSync(join(packageRoot, entry), join(installed, entry), { recursive: true });
+	}
+
+	const source = 'import { readFile } from "fs/promises";\n\nexport function load(path: string) {\n\tif (path) return readFile(path, "utf8");\n\treturn null;\n}\n';
+
+	const byNameConsumers = [
+		{ specifier: "@nesvet/biome-config", diagnostics: ["useBlockStatements"] },
+		{ specifier: "@nesvet/biome-config/node", diagnostics: ["useBlockStatements", "useNodejsImportProtocol"] }
+	];
+
+	for (const { specifier, diagnostics } of byNameConsumers) {
+		const byName = join(sandbox, specifier.replaceAll("/", "-"));
+
+		mkdirSync(byName);
+		writeFileSync(join(byName, "biome.json"), `{\n\t"extends": ["${specifier}"]\n}\n`);
+		writeFileSync(join(byName, "load.ts"), source);
+		assertInvalidCases(
+			byName,
+			diagnostics.map(diagnostic => ({ path: "load.ts", diagnostic })),
+			`extends ${specifier}`
+		);
 	}
 } finally {
 	rmSync(sandbox, { recursive: true, force: true });
