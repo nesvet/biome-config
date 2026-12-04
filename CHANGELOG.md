@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - Return `useTemplate`, `useLiteralKeys` and `useIndexOf` to Biome's recommended `info` level, and turn `useSelfClosingElements` off, which is Biome's default for it. They enforce taste, not correctness, and at `error` they failed runs on code that works. `info` diagnostics never fail a run.
+- Allow CONSTANT_CASE on a `const` at any scope, not only at module level, as Biome's `useNamingConvention` docs show with a `const` selector and no `scope`. `const MAX_RETRIES = 3` inside a function no longer fails. A `let` is still camelCase only.
 
 ## [4.0.0] - 2026-12-04
 

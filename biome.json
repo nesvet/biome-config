@@ -143,14 +143,9 @@
 						"strictCase": false,
 						"conventions": [
 							{
-								"selector": { "kind": "const", "scope": "global" },
-								"match": "(?:[_$]*)?(.*)",
-								"formats": ["camelCase", "CONSTANT_CASE", "PascalCase"]
-							},
-							{
 								"selector": { "kind": "const" },
 								"match": "(?:[_$]*)?(.*)",
-								"formats": ["camelCase", "PascalCase"]
+								"formats": ["camelCase", "CONSTANT_CASE", "PascalCase"]
 							},
 							{
 								"selector": { "kind": "variable" },

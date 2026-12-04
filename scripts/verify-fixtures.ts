@@ -161,6 +161,7 @@ assertValid(
 		"fixtures/sibling.ts",
 		"fixtures/valid-naming-env.ts",
 		"fixtures/valid-naming-const-component.tsx",
+		"fixtures/valid-naming-local-constant.ts",
 		"fixtures/valid-bun-global.js",
 		"fixtures/valid-exclude-switch.ts",
 		"fixtures/valid-braceless-if.ts",
@@ -200,6 +201,10 @@ assertInvalidCases(
 		},
 		{
 			path: "fixtures/invalid-naming-let-pascal.ts",
+			diagnostic: "useNamingConvention",
+		},
+		{
+			path: "fixtures/invalid-naming-let-constant.ts",
 			diagnostic: "useNamingConvention",
 		},
 		{
