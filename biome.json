@@ -86,30 +86,16 @@
 				"useFencedCodeLanguage": "warn",
 				"useSingleTopLevelHeading": "warn"
 			},
-			"security": {
-				"noGlobalEval": "error"
-			},
 			"correctness": {
 				"noUnusedImports": "error",
-				"noUnusedFunctionParameters": {
-					"level": "error",
-					"options": {
-						"ignoreRestSiblings": true
-					}
-				},
-				"noUnusedVariables": {
-					"level": "error",
-					"options": {
-						"ignoreRestSiblings": true
-					}
-				}
+				"noUnusedFunctionParameters": "error",
+				"noUnusedVariables": "error"
 			},
 			"style": {
 				"noCommonJs": "error",
 				"noParameterAssign": "error",
 				"useArrayLiterals": "warn",
 				"useBlockStatements": "error",
-				"useConst": "warn",
 				"useConsistentTypeDefinitions": {
 					"level": "error",
 					"options": {
@@ -192,15 +178,8 @@
 				},
 				"noEvolvingTypes": "warn",
 				"noUnassignedVariables": "error",
-				"noDoubleEquals": {
-					"level": "error",
-					"options": {
-						"ignoreNull": true
-					}
-				},
 				"noUnusedExpressions": "error",
 				"noVar": "error",
-				"noSelfCompare": "error",
 				"noTemplateCurlyInString": "error",
 				"useAwait": "error"
 			}
@@ -225,7 +204,6 @@
 				"rules": {
 					"correctness": {
 						"useExhaustiveDependencies": "warn",
-						"noUnknownProperty": "error",
 						"noChildrenProp": "error",
 						"useJsxKeyInIterable": "error"
 					},
@@ -236,17 +214,6 @@
 					"style": {
 						"useSelfClosingElements": "warn"
 					}
-				}
-			}
-		},
-		{
-			"includes": ["**/*.{jsonc,json5}"],
-			"json": {
-				"formatter": {
-					"enabled": true
-				},
-				"linter": {
-					"enabled": true
 				}
 			}
 		},

@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Point `$schema` in `biome.json` and `presets/node.json` at `configuration_schema.json` from the installed `@biomejs/biome`. Biome compares the version in a `biomejs.dev` schema URL with its own, so every consumer on a Biome other than `2.6.4` saw a "schema version does not match" notice for a file in `node_modules` they cannot migrate.
 - Accept `@biomejs/biome` `~2.6.2`. `2.6.2` already parses every rule and option here; `2.6.0` and `2.6.1` were published without CLI binaries. The range stops before `2.7`: Biome promotes nursery rules in minor releases, a config that names a promoted rule does not load (`2.0.5` fails on `2.6` with “unknown key `noLoopFunc`”), and `^` let that happen.
+- Drop settings that only repeated `recommended` or a Biome default, and the CSS `noUnknownProperty` in the JSX override. Lint and format results do not change.
 - Dev: `@biomejs/biome` `^2.6.10`. CI and publish pin Bun `1.4.5`.
 
 ## [3.0.2] - 2026-11-21
