@@ -175,6 +175,7 @@ assertValid(
 		"fixtures/valid-catch-error-name.ts",
 		"fixtures/valid-log-only-catch.ts",
 		"fixtures/valid-private-modifier.ts",
+		"fixtures/valid-taste.tsx",
 	],
 	"base",
 );
@@ -353,10 +354,6 @@ assertInvalidCases(
 			diagnostic: "useExhaustiveDependencies",
 		},
 		{
-			path: "fixtures/invalid-self-closing.tsx",
-			diagnostic: "useSelfClosingElements",
-		},
-		{
 			path: "fixtures/invalid-non-null-assertion.ts",
 			diagnostic: "noNonNullAssertion",
 		},
@@ -390,9 +387,6 @@ assertInvalidCases(
 			path: "fixtures/invalid-flat-map-identity.ts",
 			diagnostic: "noFlatMapIdentity",
 		},
-		{ path: "fixtures/invalid-index-of.ts", diagnostic: "useIndexOf" },
-		{ path: "fixtures/invalid-literal-keys.ts", diagnostic: "useLiteralKeys" },
-		{ path: "fixtures/invalid-template.ts", diagnostic: "useTemplate" },
 		{
 			path: "fixtures/invalid-useless-string-raw.ts",
 			diagnostic: "noUselessStringRaw",

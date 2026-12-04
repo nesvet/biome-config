@@ -70,9 +70,7 @@
 				"noUselessFragments": "error",
 				"noUselessStringRaw": "error",
 				"noUselessSwitchCase": "error",
-				"noUselessTernary": "error",
-				"useIndexOf": "error",
-				"useLiteralKeys": "error"
+				"noUselessTernary": "error"
 			},
 			"nursery": {
 				"noAsyncPromiseFinally": "error",
@@ -198,7 +196,6 @@
 				"useErrorCause": "error",
 				"useNodejsImportProtocol": "off",
 				"useThrowNewError": "error",
-				"useTemplate": "error",
 				"useThrowOnlyError": "error",
 				"noDefaultExport": "error"
 			},
@@ -249,9 +246,6 @@
 							"level": "error",
 							"fix": "none"
 						}
-					},
-					"style": {
-						"useSelfClosingElements": "error"
 					}
 				}
 			}

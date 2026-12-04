@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Return `useTemplate`, `useLiteralKeys` and `useIndexOf` to Biome's recommended `info` level, and turn `useSelfClosingElements` off, which is Biome's default for it. They enforce taste, not correctness, and at `error` they failed runs on code that works. `info` diagnostics never fail a run.
+
 ## [4.0.0] - 2026-12-04
 
 ### Changed

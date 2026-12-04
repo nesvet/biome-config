@@ -3,7 +3,7 @@
 [![CI](https://github.com/nesvet/biome-config/actions/workflows/ci.yaml/badge.svg)](https://github.com/nesvet/biome-config/actions/workflows/ci.yaml)
 [![npm](https://img.shields.io/npm/v/@nesvet/biome-config)](https://www.npmjs.com/package/@nesvet/biome-config)
 
-My [Biome](https://biomejs.dev/) config, tuned for code that LLM agents write and read. A rule earns a place only if it catches a bug or dead code; rules that enforce taste are off.
+My [Biome](https://biomejs.dev/) config, tuned for code that LLM agents write and read. A rule this config turns on catches a defect, dead code or drift from a convention. Biome's recommended taste rules, such as `useTemplate`, stay at Biome's `info` level, which never fails a run.
 
 Every rule this config sets is `error` or `off`, never `warn` or `info`, because an agent treats a run that passes as done. Autofixes that would hide a finding or change behaviour are disabled (`fix: "none"`) on `noConsole`, `noUnusedVariables`, `noUnusedFunctionParameters`, `noNonNullAssertion`, `useExhaustiveDependencies`, `noSkippedTests` and `noFocusedTests`, so `--write --unsafe` leaves them for the agent to fix. The formatter uses Biome's defaults, which is close to what models write unprompted. `type` over `interface`.
 
