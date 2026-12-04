@@ -48,6 +48,7 @@
 	"linter": {
 		"enabled": true,
 		"domains": {
+			"test": "none",
 			"types": "all"
 		},
 		"rules": {
@@ -201,16 +202,7 @@
 				},
 				"noEmptyBlockStatements": "error",
 				"noEvolvingTypes": "error",
-				"noExportsInTest": "error",
-				"noFocusedTests": {
-					"level": "error",
-					"fix": "none"
-				},
 				"noImportCycles": "error",
-				"noSkippedTests": {
-					"level": "error",
-					"fix": "none"
-				},
 				"noUnnecessaryConditions": "off",
 				"noUnassignedVariables": "error",
 				"noUnusedExpressions": "error",
@@ -249,6 +241,31 @@
 					},
 					"style": {
 						"useSelfClosingElements": "error"
+					}
+				}
+			}
+		},
+		{
+			"includes": [
+				"**/*.{test,spec}.{js,jsx,ts,tsx,mjs,cjs,mts,cts}",
+				"**/*_{test,spec}.{js,jsx,ts,tsx,mjs,cjs,mts,cts}",
+				"**/__tests__/**/*.{js,jsx,ts,tsx,mjs,cjs,mts,cts}"
+			],
+			"linter": {
+				"domains": {
+					"test": "recommended"
+				},
+				"rules": {
+					"suspicious": {
+						"noFocusedTests": {
+							"level": "error",
+							"fix": "none"
+						},
+						"noIdenticalTestTitle": "error",
+						"noSkippedTests": {
+							"level": "error",
+							"fix": "none"
+						}
 					}
 				}
 			}

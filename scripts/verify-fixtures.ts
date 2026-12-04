@@ -145,6 +145,8 @@ assertValid(
 		"fixtures/valid-naming-property-keys.ts",
 		"fixtures/valid-bare-import-first.ts",
 		"fixtures/valid-console-allowed.ts",
+		"fixtures/valid-fit-function.ts",
+		"fixtures/valid-test.test.ts",
 	],
 	"base",
 );
@@ -388,8 +390,24 @@ assertInvalidCases(
 			diagnostic: "noSkippedTests",
 		},
 		{
+			path: "fixtures/invalid-focused-test_spec.ts",
+			diagnostic: "noFocusedTests",
+		},
+		{
+			path: "fixtures/__tests__/invalid-skipped-test.ts",
+			diagnostic: "noSkippedTests",
+		},
+		{
 			path: "fixtures/invalid-exports-in-test.test.ts",
 			diagnostic: "noExportsInTest",
+		},
+		{
+			path: "fixtures/invalid-duplicate-test-hooks.test.ts",
+			diagnostic: "noDuplicateTestHooks",
+		},
+		{
+			path: "fixtures/invalid-identical-test-title.test.ts",
+			diagnostic: "noIdenticalTestTitle",
 		},
 		{
 			path: "fixtures/invalid-error-message.ts",
@@ -605,6 +623,27 @@ try {
 		);
 		process.exit(1);
 	}
+
+	const withTestRunner = join(sandbox, "with-test-runner");
+
+	mkdirSync(withTestRunner);
+	copyFileSync(
+		join(packageRoot, "biome.json"),
+		join(withTestRunner, "biome.json"),
+	);
+	writeFileSync(
+		join(withTestRunner, "package.json"),
+		'{\n\t"devDependencies": {\n\t\t"vitest": "^3.0.0"\n\t}\n}\n',
+	);
+	copyFileSync(
+		join(testsRoot, "fixtures", "valid-fit-function.ts"),
+		join(withTestRunner, "fit.ts"),
+	);
+	assertValid(
+		withTestRunner,
+		["fit.ts"],
+		"test rules stay in test files when a test runner is a dependency",
+	);
 
 	const installed = join(sandbox, "node_modules", "@nesvet", "biome-config");
 	const { files } = JSON.parse(
